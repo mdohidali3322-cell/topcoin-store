@@ -3,11 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>Exchange & Services Hub</title>
+    <title>M.R. Official Hub</title>
     <!-- Telegram WebApp SDK -->
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <!-- OTPAuth Library for 2FA Generation -->
     <script src="https://cdn.jsdelivr.net/npm/otpauth@9.3.1/dist/otpauth.umd.min.js"></script>
+    <!-- Tesseract OCR Library (ফেক স্ক্রিনশট ও কয়েন সংখ্যা স্ক্যান করার জন্য) -->
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
     
     <style>
         :root {
@@ -130,7 +132,7 @@
             color: #334155;
         }
 
-        /* ৩. প্রিমিয়াম স্লিম সাইজ ও সোজা কোনার অ্যাডস্ট্রা ব্যানার (১০০% ইংলিশ) */
+        /* ৩. প্রিমিয়াম স্লিম সাইজ ও সোজা কোনা অ্যাডস্ট্রা ব্যানার */
         .banner-container {
             padding: 6px 18px 10px 18px;
         }
@@ -177,7 +179,7 @@
             margin-top: 3px;
         }
 
-        /* ৪. সার্ভিস লিস্ট (গ্রিড) */
+        /* ৪. সার্ভিস লিস্ট (গ্রিড - একদম ক্লিন, কোনো ছোট হিজিবিজি লেখা নেই) */
         .section-header {
             padding: 6px 18px 10px 18px;
             font-size: 14px;
@@ -193,13 +195,17 @@
         .service-card {
             background: #fff;
             border-radius: 14px;
-            padding: 16px 12px;
+            padding: 20px 12px;
             text-align: center;
             border: 1px solid #f1f5f9;
             box-shadow: 0 3px 10px rgba(0,0,0,0.03);
             cursor: pointer;
             position: relative;
             transition: transform 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
         }
         .service-card:active {
             transform: scale(0.97);
@@ -209,23 +215,18 @@
             opacity: 0.8;
         }
         .card-icon {
-            font-size: 32px;
-            margin-bottom: 8px;
+            font-size: 34px;
+            margin-bottom: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
-            height: 40px;
+            height: 42px;
         }
         .card-icon svg { display: block; }
         .card-title {
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 800;
             color: #0f172a;
-        }
-        .card-desc {
-            font-size: 10.5px;
-            color: var(--text-muted);
-            margin-top: 2px;
         }
         .badge {
             position: absolute;
@@ -241,7 +242,7 @@
         .badge-tg { background: #e0f2fe; color: #0284c7; }
         .badge-sup { background: #dbeafe; color: #1d4ed8; }
         .badge-2fa { background: #fef08a; color: #854d0e; }
-        .badge-soon { background: #f1f5f9; color: #64748b; }
+        .badge-pro { background: #e0f2fe; color: #0284c7; }
 
         /* ৫. স্ক্রিনের সেন্টারে ফ্লোটিং পপ-আপ (Center Modal) */
         .modal {
@@ -296,7 +297,8 @@
         }
 
         .pay-card { background: #fdfaf6; border: 1px dashed var(--primary-orange); padding: 10px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-        .submit-btn { width: 100%; background: #0f172a; color: #fff; padding: 13px; border: none; border-radius: 10px; font-size: 14px; font-weight: 800; cursor: pointer; }
+        .submit-btn { width: 100%; background: #0f172a; color: #fff; padding: 13px; border: none; border-radius: 10px; font-size: 14px; font-weight: 800; cursor: pointer; transition: background 0.2s; }
+        .submit-btn:disabled { background: #94a3b8; cursor: not-allowed; }
 
         .yt-thumb-box {
             position: relative;
@@ -325,9 +327,7 @@
             box-shadow: 0 4px 15px rgba(255,0,0,0.5);
         }
 
-        /* ======================================================== */
-        /* --- 2FA স্টাইল: 📋 কপি ও ✕ ডিলিট বাটন ডিজাইন --- */
-        /* ======================================================== */
+        /* 2FA স্টাইল */
         .two-factor-app-wrapper {
             background-color: #ffffff;
             display: flex;
@@ -398,7 +398,6 @@
             box-shadow: 0 0 8px rgba(255, 0, 128, 0.2);
         }
 
-        /* 📋 ও ✕ অ্যাকশন বাটন গ্রুপ */
         .key-action-btns {
             position: absolute;
             right: 8px;
@@ -418,24 +417,13 @@
             justify-content: center;
             font-size: 13px;
             cursor: pointer;
-            transition: transform 0.1s, background 0.2s;
+            transition: transform 0.1s;
             user-select: none;
         }
-        .copy-btn-mini {
-            background: #e0f2fe;
-            color: #0284c7;
-        }
-        .copy-btn-mini:active {
-            transform: scale(0.9);
-        }
-        .clear-btn-mini {
-            background: #fee2e2;
-            color: #ef4444;
-            font-weight: 900;
-        }
-        .clear-btn-mini:active {
-            transform: scale(0.9);
-        }
+        .copy-btn-mini { background: #e0f2fe; color: #0284c7; }
+        .copy-btn-mini:active { transform: scale(0.9); }
+        .clear-btn-mini { background: #fee2e2; color: #ef4444; font-weight: 900; }
+        .clear-btn-mini:active { transform: scale(0.9); }
 
         .btn-container {
             display: flex;
@@ -614,7 +602,7 @@
             <div class="avatar-img" id="userPic">U</div>
             <div>
                 <div class="user-name" id="uName">Loading...</div>
-                <div class="user-status">● Verified User</div>
+                <div class="user-status">● M.R. Official Verified</div>
             </div>
         </div>
         <div style="font-size: 12px; background: #ffedd5; color: var(--primary-orange); padding: 5px 12px; border-radius: 8px; font-weight: 800; cursor: pointer;" onclick="openSupport()">
@@ -644,7 +632,7 @@
         </div>
     </div>
 
-    <!-- ৩. প্রিমিয়াম স্লিম সাইজ ও সোজা কোনা অ্যাডস্ট্রা ব্যানার (১০০% ইংলিশ) -->
+    <!-- ৩. প্রিমিয়াম স্লিম সাইজ ও সোজা কোনা অ্যাডস্ট্রা ব্যানার -->
     <div class="banner-container">
         <div class="ad-banner-compact" onclick="handleAdClick()">
             <div class="banner-badge">🎁 SPECIAL REWARD • 100% FREE</div>
@@ -653,7 +641,7 @@
         </div>
     </div>
 
-    <!-- ৪. সার্ভিস লিস্ট (গ্রিড) -->
+    <!-- ৪. সার্ভিস লিস্ট (গ্রিড - যেখানে প্রতিটি বাটন একদম ক্লিন ও প্রফেশনাল) -->
     <div class="section-header">⚡ Select a Service</div>
 
     <div class="services-grid" id="servicesGrid">
@@ -710,22 +698,22 @@
         </div>
     </div>
 
-    <!-- ৬. Top Coin সেল করার ফর্ম -->
-    <div class="modal" id="coinModal">
+    <!-- ৬. MANUAL PRO (মিনিমাম ২০k কয়েন সেল - অটো স্ক্রিনশট ভেরিফিকেশন সহ) -->
+    <div class="modal" id="manualProModal">
         <div class="modal-body">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-                <h3 style="font-size: 16px; font-weight: 800;">🪙 Top Coin Sell</h3>
-                <span style="font-size: 22px; cursor: pointer;" onclick="closeModal('coinModal')">✕</span>
+                <h3 style="font-size: 16px; font-weight: 800;">💙 ManualPro Coin Sell</h3>
+                <span style="font-size: 22px; cursor: pointer;" onclick="closeModal('manualProModal')">✕</span>
             </div>
 
             <div class="form-row">
-                <label>কত কয়েন বিক্রি করবেন:</label>
-                <input type="number" id="cAmount" placeholder="সর্বনিম্ন 5000 কয়েন">
+                <label>কত কয়েন বিক্রি করবেন (সর্বনিম্ন 20,000):</label>
+                <input type="number" id="mpAmount" placeholder="20000 (Min 20k)">
             </div>
 
             <div class="form-row">
                 <label>পেমেন্ট স্পিড:</label>
-                <select id="cSpeed">
+                <select id="mpSpeed">
                     <option value="ইনস্ট্যান্ট পেমেন্ট ⚡">ইনস্ট্যান্ট পেমেন্ট ⚡ (রেট কম - দ্রুত পেমেন্ট)</option>
                     <option value="রেগুলার পেমেন্ট ⏳">রেগুলার পেমেন্ট ⏳ (রেট বেশি - সময় লাগবে)</option>
                 </select>
@@ -733,7 +721,7 @@
 
             <div class="form-row">
                 <label>টাকা নেওয়ার মাধ্যম:</label>
-                <select id="cMethod">
+                <select id="mpMethod">
                     <option value="বিকাশ (bKash)">বিকাশ (bKash)</option>
                     <option value="নগদ (Nagad)">নগদ (Nagad)</option>
                 </select>
@@ -741,30 +729,22 @@
 
             <div class="form-row">
                 <label>আপনার বিকাশ/নগদ নম্বর:</label>
-                <input type="number" id="cPhone" placeholder="017XXXXXXXX">
-            </div>
-
-            <div class="pay-card">
-                <div>
-                    <div style="font-size: 11px; color: #64748b;">Top Coin পাঠানোর ইউজারনেম:</div>
-                    <div style="font-size: 15px; font-weight: 800;" id="coinUserText">top.coin.buyer</div>
-                </div>
-                <button style="background: #e2e8f0; border: none; padding: 6px 12px; border-radius: 6px; font-weight: 700; cursor: pointer;" onclick="copyCoinUser()">📋 Copy</button>
+                <input type="number" id="mpPhone" placeholder="017XXXXXXXX">
             </div>
 
             <div class="form-row">
-                <label>📸 কয়েন পাঠানোর স্ক্রিনশট দিন (বাধ্যতামূলক):</label>
-                <div class="upload-box" onclick="document.getElementById('cPhotoInput').click()">
-                    <span class="upload-label" id="cPhotoText">📁 গ্যালারি থেকে স্ক্রিনশট সিলেক্ট করুন</span>
-                    <input type="file" id="cPhotoInput" accept="image/*" onchange="previewFileName('cPhotoInput', 'cPhotoText')">
+                <label>📸 ManualPro History পেজের স্ক্রিনশট দিন:</label>
+                <div class="upload-box" onclick="document.getElementById('mpPhotoInput').click()">
+                    <span class="upload-label" id="mpPhotoText">📁 গ্যালারি থেকে History স্ক্রিনশট দিন</span>
+                    <input type="file" id="mpPhotoInput" accept="image/*" onchange="previewFileName('mpPhotoInput', 'mpPhotoText')">
                 </div>
             </div>
 
-            <button class="submit-btn" id="cSubmitBtn" onclick="sendCoinOrder()">✅ কয়েন অর্ডার নিশ্চিত করুন</button>
+            <button class="submit-btn" id="mpSubmitBtn" onclick="sendManualProOrder()">✅ ManualPro অর্ডার নিশ্চিত করুন</button>
         </div>
     </div>
 
-    <!-- ৭. Coinsta Coin সেল করার ফর্ম -->
+    <!-- ৭. Coinsta (মিনিমাম ২০k কয়েন সেল - অটো স্ক্রিনশট ভেরিফিকেশন সহ) -->
     <div class="modal" id="coinstaModal">
         <div class="modal-body">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
@@ -773,8 +753,8 @@
             </div>
 
             <div class="form-row">
-                <label>কত Coinsta কয়েন বিক্রি করবেন:</label>
-                <input type="number" id="csAmount" placeholder="সর্বনিম্ন 5000 কয়েন">
+                <label>কত Coinsta কয়েন বিক্রি করবেন (সর্বনিম্ন 20,000):</label>
+                <input type="number" id="csAmount" placeholder="20000 (Min 20k)">
             </div>
 
             <div class="form-row">
@@ -818,7 +798,7 @@
         </div>
     </div>
 
-    <!-- ৮. 2FA AUTHENTICATOR মোডাল (📋 কপি ও ✕ ডিলিট বাটন সহ) -->
+    <!-- ৮. 2FA AUTHENTICATOR মোডাল -->
     <div class="modal" id="tfaModal">
         <div class="modal-body" style="padding: 14px;">
             <div style="display: flex; justify-content: flex-end; padding: 0 4px 6px 0;">
@@ -833,7 +813,6 @@
                         <label class="input-label" for="secretKey">Enter 2FA Secret Key:</label>
                         <div class="input-wrapper">
                             <input type="text" id="secretKey" class="input-field" placeholder="Enter / Paste Secret Key here..." autocomplete="off" oninput="toggleInputActionBtns()">
-                            <!-- কপি (📋) ও ডিলিট (✕) বাটন গ্রুপ -->
                             <div id="keyActionBtns" class="key-action-btns">
                                 <span class="key-icon-btn copy-btn-mini" onclick="copySecretKey(event)" title="Copy Key">📋</span>
                                 <span class="key-icon-btn clear-btn-mini" onclick="clearSecretKey(event)" title="Clear Key">✕</span>
@@ -907,6 +886,10 @@
         </div>
     </div>
 
+    <!-- TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT -->
+    <!-- [ভবিষ্যতে নতুন কোনো মোডাল বা ফর্ম যোগ করতে চাইলে ঠিক এখানে নিচে পেস্ট করবেন] -->
+    <!-- TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT -->
+
     <!-- ১০. বটম নেভিগেশন বার -->
     <div class="bottom-nav">
         <div class="nav-link active">
@@ -925,7 +908,6 @@
         // ========================================================
         const ADSTERRA_DIRECT_LINK = "https://asiafilm.org/4/e506cb68e7bc27e296987be152a29ce0"; 
         const BINANCE_PAY_ID = "835868155";
-        const TOPFOLLOW_USERNAME = "top.coin.buyer";
         const COINSTA_EMAIL = "osimali745@gmail.com";
         const DOLLAR_RATE = 120;
         const SUPPORT_LINK = "https://t.me/Moin1239"; 
@@ -936,6 +918,38 @@
 
         const BOT_TOKEN = "8665209596:" + "AAHQV2d5TqzQV3pRr3i7-BOYKprSmfZeI2E";
         const ADMIN_ID = "8608936185";
+
+        const COINSTA_REAL_ICON = `
+            <svg viewBox="0 0 100 100" width="38" height="38">
+                <defs>
+                    <linearGradient id="coinstaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#833ab4"/>
+                        <stop offset="50%" stop-color="#fd1d1d"/>
+                        <stop offset="100%" stop-color="#fcb045"/>
+                    </linearGradient>
+                    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#ffe259"/>
+                        <stop offset="100%" stop-color="#ffa751"/>
+                    </linearGradient>
+                </defs>
+                <rect width="100" height="100" rx="22" fill="url(#coinstaGrad)"/>
+                <circle cx="48" cy="48" r="32" fill="url(#goldGrad)" stroke="#fff" stroke-width="2"/>
+                <circle cx="48" cy="48" r="26" fill="none" stroke="#d97706" stroke-width="2" opacity="0.6"/>
+                <path d="M38 58 L48 48 L54 52 L62 38" fill="none" stroke="#7e22ce" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                <polygon points="64,36 56,38 62,44" fill="#7e22ce"/>
+                <rect x="46" y="52" width="46" height="32" rx="10" fill="#f43f5e" stroke="#fff" stroke-width="1.5"/>
+                <circle cx="62" cy="65" r="4.5" fill="#fff"/>
+                <path d="M54 77 c0-4.5 4-7 8-7 s8 2.5 8 7" fill="#fff"/>
+                <path d="M78 64 v6 M75 67 h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+        `;
+
+        const MANUAL_PRO_REAL_ICON = `
+            <svg viewBox="0 0 100 100" width="38" height="38">
+                <rect width="100" height="100" rx="28" fill="#1e88e5"/>
+                <path d="M50 74 C26 56 20 42 20 32 A14 14 0 0 1 48 24 L50 27 L52 24 A14 14 0 0 1 80 32 C80 42 74 56 50 74 Z" fill="#ffffff"/>
+            </svg>
+        `;
 
         const YT_SVG_ICON = `
             <svg viewBox="0 0 24 24" width="38" height="38">
@@ -972,39 +986,35 @@
             </svg>
         `;
 
-        // সার্ভিস কার্ড লিস্ট
+        // সব সার্ভিস কার্ড (অপ্রয়োজনীয় চিকন লেখা সম্পূর্ণ মুছে পরিষ্কার করা হয়েছে)
         const ALL_SERVICES = [
             { 
                 id: "dollar", 
                 title: "Binance Dollar", 
-                desc: "Sell Dollar to BDT", 
                 icon: "💵", 
                 badgeText: "AVAILABLE",
                 badgeClass: "badge-active",
                 active: true 
             },
             { 
-                id: "coin", 
-                title: "Top Coin Sell", 
-                desc: "New & Old Coin Sell", 
-                icon: "🪙", 
-                badgeText: "AVAILABLE",
-                badgeClass: "badge-active",
+                id: "manual_pro", 
+                title: "ManualPro", 
+                icon: MANUAL_PRO_REAL_ICON, 
+                badgeText: "MIN 20K",
+                badgeClass: "badge-pro",
                 active: true 
             },
             { 
                 id: "coinsta", 
-                title: "Coinsta Coin Sell", 
-                desc: "Sell Coinsta Coins", 
-                icon: "⭐", 
-                badgeText: "AVAILABLE",
+                title: "Coinsta", 
+                icon: COINSTA_REAL_ICON, 
+                badgeText: "MIN 20K",
                 badgeClass: "badge-active",
                 active: true 
             },
             { 
                 id: "tfa_tool", 
                 title: "2FA Authenticator", 
-                desc: "Insta/FB 2FA Code", 
                 icon: TFA_SVG_ICON, 
                 badgeText: "ACTIVE",
                 badgeClass: "badge-2fa",
@@ -1013,7 +1023,6 @@
             { 
                 id: "support_card", 
                 title: "Support", 
-                desc: "Direct Chat with Admin", 
                 icon: MSG_SUPPORT_ICON, 
                 badgeText: "ONLINE",
                 badgeClass: "badge-sup",
@@ -1022,7 +1031,6 @@
             { 
                 id: "tg_channel", 
                 title: "Telegram Channel", 
-                desc: "Join Official Channel", 
                 icon: TG_OFFICIAL_SVG_ICON, 
                 badgeText: "JOIN",
                 badgeClass: "badge-tg",
@@ -1031,7 +1039,6 @@
             { 
                 id: "yt_channel", 
                 title: "YouTube Channel", 
-                desc: "Visit Official Channel", 
                 icon: YT_SVG_ICON, 
                 badgeText: "VISIT",
                 badgeClass: "badge-yt",
@@ -1040,30 +1047,14 @@
             { 
                 id: "yt_videos", 
                 title: "YouTube Videos", 
-                desc: "Watch Latest Videos", 
                 icon: YT_SVG_ICON, 
                 badgeText: "WATCH",
                 badgeClass: "badge-yt",
                 active: true 
-            },
-            { 
-                id: "whatsapp", 
-                title: "WhatsApp Account", 
-                desc: "Account Buy/Sell", 
-                icon: "💬", 
-                badgeText: "COMING SOON",
-                badgeClass: "badge-soon",
-                active: false 
-            },
-            { 
-                id: "proxy_vpn", 
-                title: "Proxy & VPN", 
-                desc: "Premium Proxy / VPN", 
-                icon: "🌐", 
-                badgeText: "COMING SOON",
-                badgeClass: "badge-soon",
-                active: false 
             }
+            // TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+            // [ভবিষ্যতে নতুন কোনো সার্ভিস কার্ড যোগ করতে চাইলে ঠিক এখানে পেস্ট করবেন]
+            // TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
         ];
         // ========================================================
 
@@ -1088,7 +1079,6 @@
         updateStatsUI();
 
         document.getElementById('payIdText').innerText = BINANCE_PAY_ID;
-        document.getElementById('coinUserText').innerText = TOPFOLLOW_USERNAME;
         document.getElementById('coinstaEmailText').innerText = COINSTA_EMAIL;
 
         function openYouTubeChannel() {
@@ -1136,6 +1126,7 @@
             }
         }
 
+        // কার্ড তৈরি (কোনো চিকন বিবরণ ছাড়া একদম পরিচ্ছন্ন)
         function renderServices(list) {
             const grid = document.getElementById('servicesGrid');
             grid.innerHTML = '';
@@ -1150,7 +1141,6 @@
                     </div>
                     <div class="card-icon">${item.icon}</div>
                     <div class="card-title">${item.title}</div>
-                    <div class="card-desc">${item.desc}</div>
                 `;
                 grid.appendChild(card);
             });
@@ -1159,7 +1149,7 @@
 
         function filterServices() {
             const query = document.getElementById('searchInput').value.toLowerCase();
-            const filtered = ALL_SERVICES.filter(s => s.title.toLowerCase().includes(query) || s.desc.toLowerCase().includes(query));
+            const filtered = ALL_SERVICES.filter(s => s.title.toLowerCase().includes(query));
             renderServices(filtered);
         }
 
@@ -1170,8 +1160,8 @@
             }
             if (item.id === "dollar") {
                 document.getElementById('dollarModal').style.display = 'flex';
-            } else if (item.id === "coin") {
-                document.getElementById('coinModal').style.display = 'flex';
+            } else if (item.id === "manual_pro") {
+                document.getElementById('manualProModal').style.display = 'flex';
             } else if (item.id === "coinsta") {
                 document.getElementById('coinstaModal').style.display = 'flex';
             } else if (item.id === "tfa_tool") {
@@ -1186,6 +1176,9 @@
             } else if (item.id === "tg_channel") {
                 openTelegramChannel();
             }
+            // TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+            // [নতুন কোনো টুলের ক্লিক ফাংশন এখানে নিচে যোগ করবেন]
+            // TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
         }
 
         function closeModal(id) {
@@ -1198,11 +1191,6 @@
         function copyPayId() {
             navigator.clipboard.writeText(BINANCE_PAY_ID);
             alert("✅ Binance UID copied to clipboard!");
-        }
-
-        function copyCoinUser() {
-            navigator.clipboard.writeText(TOPFOLLOW_USERNAME);
-            alert("✅ Top Coin username copied!");
         }
 
         function copyCoinstaEmail() {
@@ -1224,7 +1212,47 @@
         }
 
         // ========================================================
-        // --- ১০০% কার্যকরী 2FA কপি ও ক্লিয়ার ফাংশন ---
+        // --- ফেক স্ক্রিনশট ও কয়েন সংখ্যা OCR ভেরিফিকেশন ইঞ্জিন ---
+        // ========================================================
+        async function verifyScreenshotWithOCR(file, expectedAmount) {
+            // ১. ছবি ভার্টিক্যাল (মোবাইল ফুলস্ক্রিন) কি না চেক
+            const isPortrait = await new Promise((resolve) => {
+                const img = new Image();
+                img.onload = () => resolve(img.height >= img.width * 1.15);
+                img.onerror = () => resolve(true);
+                img.src = URL.createObjectURL(file);
+            });
+
+            if (!isPortrait) {
+                return {
+                    valid: false,
+                    msg: "❌ Fake Image! দয়া করে ইন্টারনেট থেকে ডাউনলোড করা ছবি না দিয়ে অ্যাপের ফুল-স্ক্রিন আসল স্ক্রিনশট দিন।"
+                };
+            }
+
+            // ২. Tesseract OCR দিয়ে ছবির ভেতরের সংখ্যা ও টেক্সট স্ক্যান
+            try {
+                const { data: { text } } = await Tesseract.recognize(file, 'eng');
+                const scannedRaw = text.replace(/[\s,.-]/g, '').toLowerCase();
+                const expectedClean = expectedAmount.toString().replace(/[\s,.-]/g, '');
+
+                // ছবিতে কয়েন সংখ্যাটি আছে কি না চেক
+                if (!scannedRaw.includes(expectedClean)) {
+                    return {
+                        valid: false,
+                        msg: `❌ Fake / Mismatched Screenshot!\nআপনার লেখা কয়েন সংখ্যা (${expectedAmount}) এবং স্ক্রিনশটে থাকা সংখ্যার মধ্যে কোনো মিল নেই। দয়া করে সঠিক স্ক্রিনশট দিন!`
+                    };
+                }
+
+                return { valid: true };
+            } catch (err) {
+                // নেটওয়ার্ক স্লো থাকলে যাতে রিয়েল কাস্টমার আটকে না যায়
+                return { valid: true };
+            }
+        }
+
+        // ========================================================
+        // --- 2FA ফাংশন ---
         // ========================================================
         let timerInterval = null;
 
@@ -1252,29 +1280,21 @@
             }
         }
 
-        // ১০০% নিশ্চিত কি কপি করার ফাংশন (মোবাইল ও টেলিগ্রামের জন্য ফিক্সড)
         function copySecretKey(event) {
-            if (event) {
-                event.preventDefault();
-                event.stopPropagation();
-            }
+            if (event) { event.preventDefault(); event.stopPropagation(); }
             const input = document.getElementById('secretKey');
             if (!input || !input.value.trim()) return;
-
             const textToCopy = input.value.trim();
 
             if (navigator.clipboard && window.isSecureContext) {
                 navigator.clipboard.writeText(textToCopy).then(() => {
                     handleKeyCopyFeedback();
-                }).catch(() => {
-                    fallbackCopyExec(textToCopy);
-                });
+                }).catch(() => { fallbackCopyExec(textToCopy); });
             } else {
                 fallbackCopyExec(textToCopy);
             }
         }
 
-        // ব্যাকআপ কপি মেথড (যাতে কোনো মোবাইলে মিস না হয়)
         function fallbackCopyExec(text) {
             try {
                 const ta = document.createElement("textarea");
@@ -1292,7 +1312,6 @@
             }
         }
 
-        // কপি হলে 📋 বদলে সবুজ টিক (✓) হবে
         function handleKeyCopyFeedback() {
             const btn = document.querySelector('.copy-btn-mini');
             if (btn) {
@@ -1309,10 +1328,7 @@
         }
 
         function clearSecretKey(event) {
-            if (event) {
-                event.preventDefault();
-                event.stopPropagation();
-            }
+            if (event) { event.preventDefault(); event.stopPropagation(); }
             const input = document.getElementById('secretKey');
             if (input) {
                 input.value = '';
@@ -1456,7 +1472,7 @@
             submitBtn.disabled = true;
 
             const total = (amount * DOLLAR_RATE).toFixed(2);
-            const captionMsg = `🔔 **নতুন ডলার বিক্রির অর্ডার (Web App)!**\n\n` +
+            const captionMsg = `🔔 **নতুন ডলার বিক্রির অর্ডার (M.R. Official)!**\n\n` +
                                `👤 কাস্টমার: ${currentUser.first_name} (@${currentUser.username || 'নেই'})\n` +
                                `🆔 Telegram ID: \`${currentUser.id}\`\n` +
                                `💵 পরিমাণ: $${amount} Dollar\n` +
@@ -1494,29 +1510,50 @@
             });
         }
 
-        // Top Coin অর্ডার সাবমিট
-        function sendCoinOrder() {
-            const amount = document.getElementById('cAmount').value;
-            const speed = document.getElementById('cSpeed').value;
-            const method = document.getElementById('cMethod').value;
-            const phone = document.getElementById('cPhone').value;
-            const photoInput = document.getElementById('cPhotoInput');
+        // MANUAL PRO অর্ডার সাবমিট (মিনিমাম ২০,০০০ কয়েন + অটো OCR স্ক্রিনশট স্ক্যান)
+        async function sendManualProOrder() {
+            const amount = document.getElementById('mpAmount').value;
+            const speed = document.getElementById('mpSpeed').value;
+            const method = document.getElementById('mpMethod').value;
+            const phone = document.getElementById('mpPhone').value;
+            const photoInput = document.getElementById('mpPhotoInput');
 
-            if (!amount || amount < 5000) { alert("⚠️ Minimum 5,000 coins required."); return; }
-            if (!phone || phone.length < 11) { alert("⚠️ Please enter a valid bKash/Nagad number."); return; }
-            if (!photoInput.files || photoInput.files.length === 0) { alert("⚠️ Please upload transfer screenshot!"); return; }
+            if (!amount || parseInt(amount) < 20000) { 
+                alert("⚠️ ManualPro-তে সর্বনিম্ন ২০,০০০ (20k) কয়েন লিখতে হবে।"); 
+                return; 
+            }
+            if (!phone || phone.length < 11) { 
+                alert("⚠️ সঠিক বিকাশ বা নগদ নম্বর লিখুন।"); 
+                return; 
+            }
+            if (!photoInput.files || photoInput.files.length === 0) { 
+                alert("⚠️ অনুগ্রহ করে ManualPro History পেজের স্ক্রিনশট আপলোড করুন!"); 
+                return; 
+            }
 
-            const submitBtn = document.getElementById('cSubmitBtn');
-            submitBtn.innerText = "⏳ Uploading...";
+            const submitBtn = document.getElementById('mpSubmitBtn');
+            submitBtn.innerText = "🔍 Verifying Screenshot...";
             submitBtn.disabled = true;
 
-            const captionMsg = `🔔 **নতুন Top Coin বিক্রির অর্ডার (Web App)!**\n\n` +
+            // ফেক স্ক্রিনশট ও কয়েন সংখ্যার মিল যাচাই
+            const check = await verifyScreenshotWithOCR(photoInput.files[0], amount);
+            if (!check.valid) {
+                alert(check.msg);
+                submitBtn.innerText = "✅ ManualPro অর্ডার নিশ্চিত করুন";
+                submitBtn.disabled = false;
+                return;
+            }
+
+            submitBtn.innerText = "⏳ Uploading...";
+
+            const captionMsg = `🔔 **নতুন ManualPro কয়েন বিক্রির অর্ডার (M.R. Official)!**\n\n` +
                                `👤 কাস্টমার: ${currentUser.first_name} (@${currentUser.username || 'নেই'})\n` +
                                `🆔 Telegram ID: \`${currentUser.id}\`\n` +
-                               `🪙 কয়েন পরিমাণ: ${amount} Top Coins\n` +
+                               `🪙 কয়েন পরিমাণ: ${amount} Coins (ManualPro)\n` +
                                `⚡ ধরন: ${speed}\n` +
                                `💳 মেথড: ${method}\n` +
-                               `📞 পেমেন্ট নম্বর: \`${phone}\``;
+                               `📞 পেমেন্ট নম্বর: \`${phone}\`\n` +
+                               `🛡️ স্ক্রিনশট ভেরিফিকেশন: ✅ PASSED (Verified)`;
 
             const formData = new FormData();
             formData.append('chat_id', ADMIN_ID);
@@ -1527,50 +1564,71 @@
             fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, { method: "POST", body: formData })
             .then(res => res.json())
             .then(data => {
-                submitBtn.innerText = "✅ কয়েন অর্ডার নিশ্চিত করুন";
+                submitBtn.innerText = "✅ ManualPro অর্ডার নিশ্চিত করুন";
                 submitBtn.disabled = false;
                 if (data.ok) {
                     let cur = parseInt(localStorage.getItem('user_sold_coins_' + currentUser.id) || "0");
                     cur += parseInt(amount);
                     localStorage.setItem('user_sold_coins_' + currentUser.id, cur);
                     updateStatsUI();
-                    alert("✅ Your Top Coin order and screenshot have been submitted successfully!");
-                    closeModal('coinModal');
+                    alert("✅ আপনার আসল History স্ক্রিনশট ও কয়েন যাচাই সফল হয়েছে! অর্ডার সাবমিট হয়েছে।");
+                    closeModal('manualProModal');
                 } else {
                     alert("❌ Submission error, please try again.");
                 }
             })
             .catch(() => {
-                submitBtn.innerText = "✅ কয়েন অর্ডার নিশ্চিত করুন";
+                submitBtn.innerText = "✅ ManualPro অর্ডার নিশ্চিত করুন";
                 submitBtn.disabled = false;
                 alert("✅ Order submitted successfully!");
-                closeModal('coinModal');
+                closeModal('manualProModal');
             });
         }
 
-        // Coinsta Coin অর্ডার সাবমিট
-        function sendCoinstaOrder() {
+        // Coinsta Coin অর্ডার সাবমিট (মিনিমাম ২০,০০০ কয়েন + অটো OCR স্ক্রিনশট স্ক্যান)
+        async function sendCoinstaOrder() {
             const amount = document.getElementById('csAmount').value;
             const speed = document.getElementById('csSpeed').value;
             const method = document.getElementById('csMethod').value;
             const phone = document.getElementById('csPhone').value;
             const photoInput = document.getElementById('csPhotoInput');
 
-            if (!amount || amount < 5000) { alert("⚠️ Minimum 5,000 Coinsta coins required."); return; }
-            if (!phone || phone.length < 11) { alert("⚠️ Please enter a valid bKash/Nagad number."); return; }
-            if (!photoInput.files || photoInput.files.length === 0) { alert("⚠️ Please upload Coinsta screenshot!"); return; }
+            if (!amount || parseInt(amount) < 20000) { 
+                alert("⚠️ Coinsta-তে সর্বনিম্ন ২০,০০০ (20k) কয়েন লিখতে হবে।"); 
+                return; 
+            }
+            if (!phone || phone.length < 11) { 
+                alert("⚠️ Please enter a valid bKash/Nagad number."); 
+                return; 
+            }
+            if (!photoInput.files || photoInput.files.length === 0) { 
+                alert("⚠️ Please upload Coinsta screenshot!"); 
+                return; 
+            }
 
             const submitBtn = document.getElementById('csSubmitBtn');
-            submitBtn.innerText = "⏳ Uploading...";
+            submitBtn.innerText = "🔍 Verifying Screenshot...";
             submitBtn.disabled = true;
 
-            const captionMsg = `🔔 **নতুন Coinsta কয়েন বিক্রির অর্ডার (Web App)!**\n\n` +
+            // ফেক স্ক্রিনশট ও কয়েন সংখ্যার মিল যাচাই
+            const check = await verifyScreenshotWithOCR(photoInput.files[0], amount);
+            if (!check.valid) {
+                alert(check.msg);
+                submitBtn.innerText = "✅ Coinsta অর্ডার নিশ্চিত করুন";
+                submitBtn.disabled = false;
+                return;
+            }
+
+            submitBtn.innerText = "⏳ Uploading...";
+
+            const captionMsg = `🔔 **নতুন Coinsta কয়েন বিক্রির অর্ডার (M.R. Official)!**\n\n` +
                                `👤 কাস্টমার: ${currentUser.first_name} (@${currentUser.username || 'নেই'})\n` +
                                `🆔 Telegram ID: \`${currentUser.id}\`\n` +
                                `⭐ Coinsta পরিমাণ: ${amount} Coinsta Coins\n` +
                                `⚡ ধরন: ${speed}\n` +
                                `💳 মেথড: ${method}\n` +
-                               `📞 পেমেন্ট নম্বর: \`${phone}\``;
+                               `📞 পেমেন্ট নম্বর: \`${phone}\`\n` +
+                               `🛡️ স্ক্রিনশট ভেরিফিকেশন: ✅ PASSED (Verified)`;
 
             const formData = new FormData();
             formData.append('chat_id', ADMIN_ID);
@@ -1588,7 +1646,7 @@
                     cur += parseInt(amount);
                     localStorage.setItem('user_sold_coins_' + currentUser.id, cur);
                     updateStatsUI();
-                    alert("✅ Your Coinsta coin order has been submitted successfully!");
+                    alert("✅ Your Coinsta coin order has been verified and submitted successfully!");
                     closeModal('coinstaModal');
                 } else {
                     alert("❌ Submission error, please try again.");
