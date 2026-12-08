@@ -1,1664 +1,1190 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>Moin Raj Official Exchange</title>
-    <!-- Telegram WebApp SDK -->
-    <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <!-- OTPAuth Library for 2FA Generation -->
-    <script src="https://cdn.jsdelivr.net/npm/otpauth@9.3.1/dist/otpauth.umd.min.js"></script>
-    <!-- Tesseract OCR Library (ফেক স্ক্রিনশট ও কয়েন সংখ্যা স্ক্যান করার জন্য) -->
-    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-    
-    <style>
-        :root {
-            --bg-body: #fdfaf6;
-            --primary-orange: #ff782d;
-            --orange-gradient: linear-gradient(135deg, #ff8c42, #ff6315);
-            --card-bg: #ffffff;
-            --text-dark: #0f172a;
-            --text-muted: #64748b;
-            --yt-red: #ff0000;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>M.R. Official Hub</title>
+<!-- Telegram WebApp SDK -->
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<!-- OTPAuth Library for 2FA Generation -->
+<script src="https://cdn.jsdelivr.net/npm/otpauth@9.3.1/dist/otpauth.umd.min.js"></script>
+<!-- Tesseract OCR Library (ফেক স্ক্রিনশট ও কয়েন সংখ্যা স্ক্যান করার জন্য) -->
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }
+<style>
+:root {
+--bg-body: #fdfaf6;
+--primary-orange: #ff782d;
+--orange-gradient: linear-gradient(135deg, #ff8c42, #ff6315);
+--card-bg: #ffffff;
+--text-dark: #0f172a;
+--text-muted: #64748b;
+--yt-red: #ff0000;
+}
 
-        body {
-            background-color: var(--bg-body);
-            color: var(--text-dark);
-            padding-bottom: 90px;
-        }
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+-webkit-tap-highlight-color: transparent;
+}
 
-        /* ১. টপ প্রোফাইল ও স্ট্যাটাস বার */
-        .top-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 14px 18px;
-            background: #fff;
-            border-bottom: 1px solid #f1f5f9;
-        }
-        .user-section {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .avatar-img {
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            border: 2px solid #ffd8bf;
-            background: #fed7aa;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-            font-weight: 800;
-            color: var(--primary-orange);
-        }
-        .user-name {
-            font-size: 14px;
-            font-weight: 800;
-            color: #0f172a;
-            max-width: 140px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        .user-status {
-            font-size: 11px;
-            color: #10b981;
-            font-weight: 600;
-        }
+body {
+background-color: var(--bg-body);
+color: var(--text-dark);
+padding-bottom: 90px;
+}
 
-        /* ইউজারের সেল হিস্ট্রি কার্ড */
-        .stats-container {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            padding: 12px 18px 4px 18px;
-        }
-        .stat-card {
-            background: #fff;
-            border-radius: 12px;
-            padding: 10px 14px;
-            border: 1px solid #ffedd5;
-            box-shadow: 0 2px 8px rgba(255, 120, 45, 0.05);
-        }
-        .stat-label {
-            font-size: 11px;
-            color: var(--text-muted);
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 4px;
-        }
-        .stat-value {
-            font-size: 15px;
-            font-weight: 900;
-            color: var(--primary-orange);
-            margin-top: 2px;
-        }
+/* ১. টপ প্রোফাইল ও স্ট্যাটাস বার */
+.top-bar {
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 14px 18px;
+background: #fff;
+border-bottom: 1px solid #f1f5f9;
+}
+.user-section {
+display: flex;
+align-items: center;
+gap: 10px;
+}
+.avatar-img {
+width: 44px;
+height: 44px;
+border-radius: 50%;
+border: 2px solid #ffd8bf;
+background: #fed7aa;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 20px;
+font-weight: 800;
+color: var(--primary-orange);
+}
+.user-name {
+font-size: 14px;
+font-weight: 800;
+color: #0f172a;
+max-width: 140px;
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+}
+.user-status {
+font-size: 11px;
+color: #10b981;
+font-weight: 600;
+}
 
-        /* ২. রেইনবো সার্চ বার */
-        .search-container {
-            padding: 10px 18px;
-        }
-        .search-box {
-            border-radius: 12px;
-            padding: 2px;
-            background: linear-gradient(90deg, #38bdf8, #ec4899, #f59e0b, #10b981);
-        }
-        .search-inner {
-            background: #fff;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            padding: 8px 12px;
-        }
-        .search-inner input {
-            border: none;
-            outline: none;
-            width: 100%;
-            font-size: 13px;
-            padding-left: 8px;
-            color: #334155;
-        }
+/* ইউজারের সেল হিস্ট্রি কার্ড */
+.stats-container {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 10px;
+padding: 12px 18px 4px 18px;
+}
+.stat-card {
+background: #fff;
+border-radius: 12px;
+padding: 10px 14px;
+border: 1px solid #ffedd5;
+box-shadow: 0 2px 8px rgba(255, 120, 45, 0.05);
+}
+.stat-label {
+font-size: 11px;
+color: var(--text-muted);
+font-weight: 600;
+display: flex;
+align-items: center;
+gap: 4px;
+}
+.stat-value {
+font-size: 15px;
+font-weight: 900;
+color: var(--primary-orange);
+margin-top: 2px;
+}
 
-        /* ৩. প্রিমিয়াম স্লিম সাইজ ও সোজা কোনা অ্যাডস্ট্রা ব্যানার */
-        .banner-container {
-            padding: 6px 18px 10px 18px;
-        }
-        .ad-banner-compact {
-            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 45%, #db2777 100%);
-            border-radius: 10px;
-            padding: 12px 14px;
-            border: 1.5px solid #fbbf24;
-            box-shadow: 0 6px 20px rgba(124, 58, 237, 0.35);
-            text-align: center;
-            cursor: pointer;
-            position: relative;
-            overflow: hidden;
-            transition: transform 0.15s ease;
-        }
-        .ad-banner-compact:active {
-            transform: scale(0.98);
-        }
-        .banner-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            background: #ffffff;
-            color: #b91c1c;
-            font-size: 9.5px;
-            font-weight: 900;
-            padding: 2px 9px;
-            border-radius: 6px;
-            margin-bottom: 5px;
-            letter-spacing: 0.5px;
-        }
-        .banner-title {
-            font-size: 18px;
-            font-weight: 900;
-            color: #ffffff;
-            letter-spacing: 0.4px;
-            text-shadow: 0 2px 6px rgba(0,0,0,0.3);
-            line-height: 1.2;
-        }
-        .banner-sub {
-            font-size: 11px;
-            color: #fde047;
-            font-weight: 700;
-            margin-top: 3px;
-        }
+/* ২. রেইনবো সার্চ বার */
+.search-container {
+padding: 10px 18px;
+}
+.search-box {
+border-radius: 12px;
+padding: 2px;
+background: linear-gradient(90deg, #38bdf8, #ec4899, #f59e0b, #10b981);
+}
+.search-inner {
+background: #fff;
+border-radius: 10px;
+display: flex;
+align-items: center;
+padding: 8px 12px;
+}
+.search-inner input {
+border: none;
+outline: none;
+width: 100%;
+font-size: 13px;
+padding-left: 8px;
+color: #334155;
+}
 
-        /* ৪. সার্ভিস লিস্ট (গ্রিড - একদম ক্লিন, কোনো ছোট হিজিবিজি লেখা নেই) */
-        .section-header {
-            padding: 6px 18px 10px 18px;
-            font-size: 14px;
-            font-weight: 800;
-            color: #334155;
-        }
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-            padding: 0 18px;
-        }
-        .service-card {
-            background: #fff;
-            border-radius: 14px;
-            padding: 20px 12px;
-            text-align: center;
-            border: 1px solid #f1f5f9;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.03);
-            cursor: pointer;
-            position: relative;
-            transition: transform 0.2s;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-        }
-        .service-card:active {
-            transform: scale(0.97);
-        }
-        .service-card.disabled {
-            background: #f8fafc;
-            opacity: 0.8;
-        }
-        .card-icon {
-            font-size: 34px;
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            height: 42px;
-        }
-        .card-icon svg { display: block; }
-        .card-title {
-            font-size: 14px;
-            font-weight: 800;
-            color: #0f172a;
-        }
-        .badge {
-            position: absolute;
-            top: 8px;
-            right: 8px;
-            font-size: 8.5px;
-            font-weight: 800;
-            padding: 2px 6px;
-            border-radius: 6px;
-        }
-        .badge-active { background: #dcfce7; color: #15803d; }
-        .badge-yt { background: #ffe4e6; color: #e11d48; }
-        .badge-tg { background: #e0f2fe; color: #0284c7; }
-        .badge-sup { background: #dbeafe; color: #1d4ed8; }
-        .badge-2fa { background: #fef08a; color: #854d0e; }
-        .badge-pro { background: #e0f2fe; color: #0284c7; }
+/* ৩. প্রিমিয়াম স্লিম সাইজ ও সোজা কোনা অ্যাডস্ট্রা ব্যানার */
+.banner-container {
+padding: 6px 18px 10px 18px;
+}
+.ad-banner-compact {
+background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 45%, #db2777 100%);
+border-radius: 10px;
+padding: 12px 14px;
+border: 1.5px solid #fbbf24;
+box-shadow: 0 6px 20px rgba(124, 58, 237, 0.35);
+text-align: center;
+cursor: pointer;
+position: relative;
+overflow: hidden;
+transition: transform 0.15s ease;
+}
+.ad-banner-compact:active {
+transform: scale(0.98);
+}
+.banner-badge {
+display: inline-flex;
+align-items: center;
+gap: 4px;
+background: #ffffff;
+color: #b91c1c;
+font-size: 9.5px;
+font-weight: 900;
+padding: 2px 9px;
+border-radius: 6px;
+margin-bottom: 5px;
+letter-spacing: 0.5px;
+}
+.banner-title {
+font-size: 18px;
+font-weight: 900;
+color: #ffffff;
+letter-spacing: 0.4px;
+text-shadow: 0 2px 6px rgba(0,0,0,0.3);
+line-height: 1.2;
+}
+.banner-sub {
+font-size: 11px;
+color: #fde047;
+font-weight: 700;
+margin-top: 3px;
+}
 
-        /* ৫. স্ক্রিনের সেন্টারে ফ্লোটিং পপ-আপ (Center Modal) */
-        .modal {
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(0, 0, 0, 0.65);
-            backdrop-filter: blur(5px);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-            z-index: 200;
-        }
-        .modal-body {
-            background: #fff;
-            width: 100%;
-            max-width: 380px;
-            border-radius: 18px;
-            padding: 20px 16px;
-            max-height: 85vh;
-            overflow-y: auto;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
-            animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        @keyframes popIn {
-            from { transform: scale(0.92); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
-        }
+/* ৪. সার্ভিস লিস্ট (গ্রিড - একদম ক্লিন, কোনো ছোট হিজিবিজি লেখা নেই) */
+.section-header {
+padding: 6px 18px 10px 18px;
+font-size: 14px;
+font-weight: 800;
+color: #334155;
+}
+.services-grid {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 12px;
+padding: 0 18px;
+}
+.service-card {
+background: #fff;
+border-radius: 14px;
+padding: 20px 12px;
+text-align: center;
+border: 1px solid #f1f5f9;
+box-shadow: 0 3px 10px rgba(0,0,0,0.03);
+cursor: pointer;
+position: relative;
+transition: transform 0.2s;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+}
+.service-card:active {
+transform: scale(0.97);
+}
+.service-card.disabled {
+background: #f8fafc;
+opacity: 0.8;
+}
+.card-icon {
+font-size: 34px;
+margin-bottom: 10px;
+display: flex;
+align-items: center;
+justify-content: center;
+height: 42px;
+}
+.card-icon svg { display: block; }
+.card-title {
+font-size: 14px;
+font-weight: 800;
+color: #0f172a;
+}
+.badge {
+position: absolute;
+top: 8px;
+right: 8px;
+font-size: 8.5px;
+font-weight: 800;
+padding: 2px 6px;
+border-radius: 6px;
+}
+.badge-active { background: #dcfce7; color: #15803d; }
+.badge-yt { background: #ffe4e6; color: #e11d48; }
+.badge-tg { background: #e0f2fe; color: #0284c7; }
+.badge-sup { background: #dbeafe; color: #1d4ed8; }
+.badge-2fa { background: #fef08a; color: #854d0e; }
+.badge-pro { background: #e0f2fe; color: #0284c7; }
 
-        .form-row { margin-bottom: 12px; }
-        .form-row label { font-size: 12px; font-weight: 700; display: block; margin-bottom: 5px; }
-        .form-row input, .form-row select { width: 100%; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 13px; outline: none; }
-        
-        .upload-box {
-            border: 2px dashed var(--primary-orange);
-            background: #fffaf5;
-            padding: 12px;
-            border-radius: 10px;
-            text-align: center;
-            cursor: pointer;
-        }
-        .upload-box input[type="file"] { display: none; }
-        .upload-label {
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--primary-orange);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-        }
+/* ৫. স্ক্রিনের সেন্টারে ফ্লোটিং পপ-আপ (Center Modal) */
+.modal {
+position: fixed;
+top: 0; left: 0; right: 0; bottom: 0;
+background: rgba(0, 0, 0, 0.65);
+backdrop-filter: blur(5px);
+display: none;
+align-items: center;
+justify-content: center;
+padding: 16px;
+z-index: 200;
+}
+.modal-body {
+background: #fff;
+width: 100%;
+max-width: 380px;
+border-radius: 18px;
+padding: 20px 16px;
+max-height: 85vh;
+overflow-y: auto;
+box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes popIn {
+from { transform: scale(0.92); opacity: 0; }
+to { transform: scale(1); opacity: 1; }
+}
 
-        .pay-card { background: #fdfaf6; border: 1px dashed var(--primary-orange); padding: 10px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-        .submit-btn { width: 100%; background: #0f172a; color: #fff; padding: 13px; border: none; border-radius: 10px; font-size: 14px; font-weight: 800; cursor: pointer; transition: background 0.2s; }
-        .submit-btn:disabled { background: #94a3b8; cursor: not-allowed; }
+.form-row { margin-bottom: 12px; }
+.form-row label { font-size: 12px; font-weight: 700; display: block; margin-bottom: 5px; }
+.form-row input, .form-row select { width: 100%; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 13px; outline: none; }
 
-        .yt-thumb-box {
-            position: relative;
-            width: 100%;
-            height: 180px;
-            border-radius: 12px;
-            overflow: hidden;
-            margin-bottom: 14px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
-            cursor: pointer;
-            background: #000;
-        }
-        .yt-thumb { width: 100%; height: 100%; object-fit: cover; }
-        .yt-play-overlay {
-            position: absolute;
-            top: 50%; left: 50%;
-            transform: translate(-50%, -50%);
-            width: 55px; height: 38px;
-            background: #ff0000;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #fff;
-            font-size: 18px;
-            box-shadow: 0 4px 15px rgba(255,0,0,0.5);
-        }
+.upload-box {
+border: 2px dashed var(--primary-orange);
+background: #fffaf5;
+padding: 12px;
+border-radius: 10px;
+text-align: center;
+cursor: pointer;
+}
+.upload-box input[type="file"] { display: none; }
+.upload-label {
+font-size: 12px;
+font-weight: 700;
+color: var(--primary-orange);
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 6px;
+}
 
-        /* 2FA স্টাইল */
-        .two-factor-app-wrapper {
-            background-color: #ffffff;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 2px;
-            width: 100%;
-        }
-        .two-factor-app-wrapper .card {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            padding: 18px 14px;
-            border-radius: 14px;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
-            width: 100%;
-            box-sizing: border-box;
-        }
-        .two-factor-app-wrapper .main-title {
-            font-size: 18px !important;
-            font-weight: 900;
-            margin-top: 0;
-            margin-bottom: 16px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            line-height: 1.3;
-            text-align: center !important;
-            display: block !important;
-            width: 100% !important;
-            background: linear-gradient(90deg, #ff3366, #ff7b00, #ffeb3b, #00e676, #00b0ff, #651fff, #f50057, #ff3366);
-            background-size: 800% 100%;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: rainbow-flow 12s linear infinite;
-        }
-        .two-factor-app-wrapper .input-group {
-            margin-bottom: 16px;
-            text-align: left;
-        }
-        .two-factor-app-wrapper .input-label {
-            display: block;
-            font-size: 12.5px;
-            color: #4a5568;
-            margin-bottom: 7px;
-            font-weight: 700;
-        }
-        .two-factor-app-wrapper .input-wrapper {
-            position: relative;
-            display: flex;
-            align-items: center;
-            width: 100%;
-        }
-        .two-factor-app-wrapper .input-field {
-            width: 100%;
-            padding: 12px 75px 12px 12px;
-            background: #f8fafc;
-            border: 1.5px solid #cbd5e1;
-            border-radius: 10px;
-            color: #1a202c;
-            font-size: 13.5px;
-            outline: none;
-            box-sizing: border-box;
-            transition: all 0.3s ease;
-            font-weight: 700;
-        }
-        .two-factor-app-wrapper .input-field:focus {
-            border-color: #ff0080;
-            background: #fff;
-            box-shadow: 0 0 8px rgba(255, 0, 128, 0.2);
-        }
+.pay-card { background: #fdfaf6; border: 1px dashed var(--primary-orange); padding: 10px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.submit-btn { width: 100%; background: #0f172a; color: #fff; padding: 13px; border: none; border-radius: 10px; font-size: 14px; font-weight: 800; cursor: pointer; transition: background 0.2s; }
+.submit-btn:disabled { background: #94a3b8; cursor: not-allowed; }
 
-        .key-action-btns {
-            position: absolute;
-            right: 8px;
-            top: 50%;
-            transform: translateY(-50%);
-            display: none;
-            align-items: center;
-            gap: 5px;
-            z-index: 5;
-        }
-        .key-icon-btn {
-            width: 26px;
-            height: 26px;
-            border-radius: 6px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 13px;
-            cursor: pointer;
-            transition: transform 0.1s;
-            user-select: none;
-        }
-        .copy-btn-mini { background: #e0f2fe; color: #0284c7; }
-        .copy-btn-mini:active { transform: scale(0.9); }
-        .clear-btn-mini { background: #fee2e2; color: #ef4444; font-weight: 900; }
-        .clear-btn-mini:active { transform: scale(0.9); }
+.yt-thumb-box {
+position: relative;
+width: 100%;
+height: 180px;
+border-radius: 12px;
+overflow: hidden;
+margin-bottom: 14px;
+box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+cursor: pointer;
+background: #000;
+}
+.yt-thumb { width: 100%; height: 100%; object-fit: cover; }
+.yt-play-overlay {
+position: absolute;
+top: 50%; left: 50%;
+transform: translate(-50%, -50%);
+width: 55px; height: 38px;
+background: #ff0000;
+border-radius: 8px;
+display: flex;
+align-items: center;
+justify-content: center;
+color: #fff;
+font-size: 18px;
+box-shadow: 0 4px 15px rgba(255,0,0,0.5);
+}
 
-        .btn-container {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 14px;
-            justify-content: center;
-            margin: 18px 0 10px 0;
-        }
-        .float-wrap-download {
-            animation: bounce-effect 3s ease-in-out infinite;
-            animation-delay: 1.5s;
-            width: 100%;
-        }
-        .premium-btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 12px 20px;
-            font-size: 15px;
-            font-weight: 800;
-            color: #ffffff !important;
-            text-decoration: none !important;
-            border: none !important;
-            outline: none !important;
-            border-radius: 25px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-            cursor: pointer;
-            width: 100%;
-            background: linear-gradient(90deg, #ff3366, #ff7b00, #ffeb3b, #00e676, #00b0ff, #651fff, #f50057, #ff3366);
-            background-size: 800% 100%;
-            animation: rainbow-flow 12s linear infinite;
-        }
-        .premium-btn svg { width: 20px; height: 20px; fill: #ffffff; }
+/* 2FA স্টাইল */
+.two-factor-app-wrapper {
+background-color: #ffffff;
+display: flex;
+justify-content: center;
+align-items: center;
+padding: 2px;
+width: 100%;
+}
+.two-factor-app-wrapper .card {
+background: #ffffff;
+border: 1px solid #e2e8f0;
+padding: 18px 14px;
+border-radius: 14px;
+box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+width: 100%;
+box-sizing: border-box;
+}
+.two-factor-app-wrapper .main-title {
+font-size: 18px !important;
+font-weight: 900;
+margin-top: 0;
+margin-bottom: 16px;
+text-transform: uppercase;
+letter-spacing: 0.5px;
+line-height: 1.3;
+text-align: center !important;
+display: block !important;
+width: 100% !important;
+background: linear-gradient(90deg, #ff3366, #ff7b00, #ffeb3b, #00e676, #00b0ff, #651fff, #f50057, #ff3366);
+background-size: 800% 100%;
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+animation: rainbow-flow 12s linear infinite;
+}
+.two-factor-app-wrapper .input-group {
+margin-bottom: 16px;
+text-align: left;
+}
+.two-factor-app-wrapper .input-label {
+display: block;
+font-size: 12.5px;
+color: #4a5568;
+margin-bottom: 7px;
+font-weight: 700;
+}
+.two-factor-app-wrapper .input-wrapper {
+position: relative;
+display: flex;
+align-items: center;
+width: 100%;
+}
+.two-factor-app-wrapper .input-field {
+width: 100%;
+padding: 12px 75px 12px 12px;
+background: #f8fafc;
+border: 1.5px solid #cbd5e1;
+border-radius: 10px;
+color: #1a202c;
+font-size: 13.5px;
+outline: none;
+box-sizing: border-box;
+transition: all 0.3s ease;
+font-weight: 700;
+}
+.two-factor-app-wrapper .input-field:focus {
+border-color: #ff0080;
+background: #fff;
+box-shadow: 0 0 8px rgba(255, 0, 128, 0.2);
+}
 
-        .two-factor-app-wrapper .output-container {
-            display: none;
-            margin-top: 18px;
-            background: #f8fafc;
-            padding: 16px 12px;
-            border-radius: 12px;
-            border: 2px dashed #cbd5e1;
-            text-align: center;
-        }
-        .two-factor-app-wrapper .output-label {
-            margin-bottom: 5px;
-            color: #64748b;
-            font-size: 12px;
-            font-weight: 700;
-        }
-        .two-factor-app-wrapper .code-box {
-            font-size: 32px;
-            font-weight: 900;
-            letter-spacing: 4px;
-            padding: 8px 14px;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            margin: 4px 0;
-            line-height: 1;
-            background: linear-gradient(90deg, #ff3366, #ff7b00, #ffeb3b, #00e676, #00b0ff, #651fff, #f50057, #ff3366);
-            background-size: 800% 100%;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: rainbow-flow 12s linear infinite, bounce-effect 3s ease-in-out infinite;
-        }
-        .two-factor-app-wrapper .copy-hint {
-            font-size: 11.5px;
-            color: #64748b;
-            font-weight: 600;
-        }
-        .two-factor-app-wrapper .cooldown-bar {
-            width: 100%;
-            height: 5px;
-            background: #e2e8f0;
-            border-radius: 3px;
-            margin-top: 12px;
-            overflow: hidden;
-        }
-        .two-factor-app-wrapper .cooldown-progress {
-            height: 100%;
-            width: 100%;
-            background: #10b981;
-            transition: width 1s linear;
-        }
-        .two-factor-app-wrapper .timer-text-wrap {
-            font-size: 11.5px;
-            color: #64748b;
-            margin-top: 7px;
-            font-weight: 700;
-        }
-        .two-factor-app-wrapper .timer-text-wrap span { color: #ff3366; }
+.key-action-btns {
+position: absolute;
+right: 8px;
+top: 50%;
+transform: translateY(-50%);
+display: none;
+align-items: center;
+gap: 5px;
+z-index: 5;
+}
+.key-icon-btn {
+width: 26px;
+height: 26px;
+border-radius: 6px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 13px;
+cursor: pointer;
+transition: transform 0.1s;
+user-select: none;
+}
+.copy-btn-mini { background: #e0f2fe; color: #0284c7; }
+.copy-btn-mini:active { transform: scale(0.9); }
+.clear-btn-mini { background: #fee2e2; color: #ef4444; font-weight: 900; }
+.clear-btn-mini:active { transform: scale(0.9); }
 
-        @keyframes rainbow-flow {
-            0% { background-position: 0% 0%; }
-            100% { background-position: 800% 0%; }
-        }
-        @keyframes bounce-effect {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-5px); }
-        }
+.btn-container {
+display: flex;
+flex-wrap: wrap;
+gap: 14px;
+justify-content: center;
+margin: 18px 0 10px 0;
+}
+.float-wrap-download {
+animation: bounce-effect 3s ease-in-out infinite;
+animation-delay: 1.5s;
+width: 100%;
+}
+.premium-btn {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+padding: 12px 20px;
+font-size: 15px;
+font-weight: 800;
+color: #ffffff !important;
+text-decoration: none !important;
+border: none !important;
+outline: none !important;
+border-radius: 25px;
+box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+cursor: pointer;
+width: 100%;
+background: linear-gradient(90deg, #ff3366, #ff7b00, #ffeb3b, #00e676, #00b0ff, #651fff, #f50057, #ff3366);
+background-size: 800% 100%;
+animation: rainbow-flow 12s linear infinite;
+}
+.premium-btn svg { width: 20px; height: 20px; fill: #ffffff; }
 
-        .custom-modal-overlay {
-            display: none;
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.5);
-            backdrop-filter: blur(4px);
-            z-index: 10000;
-            justify-content: center;
-            align-items: center;
-        }
-        .custom-modal {
-            background: #ffffff;
-            border-radius: 14px;
-            padding: 22px 18px;
-            width: calc(100% - 40px);
-            max-width: 320px;
-            text-align: center;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-            border: 1px solid #cbd5e1;
-        }
-        .custom-modal h3 {
-            font-size: 17px;
-            font-weight: 800;
-            margin-bottom: 8px;
-            background: linear-gradient(90deg, #ff3366, #ff7b00);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .custom-modal p { font-size: 13px; color: #475569; margin-bottom: 16px; line-height: 1.4; }
-        .custom-modal button {
-            background: linear-gradient(90deg, #ff3366, #ff7b00);
-            color: #fff;
-            border: none;
-            padding: 8px 24px;
-            border-radius: 20px;
-            font-weight: bold;
-            font-size: 13px;
-            cursor: pointer;
-        }
+.two-factor-app-wrapper .output-container {
+display: none;
+margin-top: 18px;
+background: #f8fafc;
+padding: 16px 12px;
+border-radius: 12px;
+border: 2px dashed #cbd5e1;
+text-align: center;
+}
+.two-factor-app-wrapper .output-label {
+margin-bottom: 5px;
+color: #64748b;
+font-size: 12px;
+font-weight: 700;
+}
+.two-factor-app-wrapper .code-box {
+font-size: 32px;
+font-weight: 900;
+letter-spacing: 4px;
+padding: 8px 14px;
+cursor: pointer;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+margin: 4px 0;
+line-height: 1;
+background: linear-gradient(90deg, #ff3366, #ff7b00, #ffeb3b, #00e676, #00b0ff, #651fff, #f50057, #ff3366);
+background-size: 800% 100%;
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+animation: rainbow-flow 12s linear infinite, bounce-effect 3s ease-in-out infinite;
+}
+.two-factor-app-wrapper .copy-hint {
+font-size: 11.5px;
+color: #64748b;
+font-weight: 600;
+}
+.two-factor-app-wrapper .cooldown-bar {
+width: 100%;
+height: 5px;
+background: #e2e8f0;
+border-radius: 3px;
+margin-top: 12px;
+overflow: hidden;
+}
+.two-factor-app-wrapper .cooldown-progress {
+height: 100%;
+width: 100%;
+background: #10b981;
+transition: width 1s linear;
+}
+.two-factor-app-wrapper .timer-text-wrap {
+font-size: 11.5px;
+color: #64748b;
+margin-top: 7px;
+font-weight: 700;
+}
+.two-factor-app-wrapper .timer-text-wrap span { color: #ff3366; }
 
-        /* ৬. বটম নেভিগেশন বার */
-        .bottom-nav {
-            position: fixed;
-            bottom: 0; left: 0; right: 0;
-            height: 62px;
-            background: #fff;
-            display: flex;
-            justify-content: space-around;
-            align-items: center;
-            border-top: 1px solid #f1f5f9;
-            z-index: 100;
-        }
-        .nav-link {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 4px;
-            font-size: 11px;
-            font-weight: 700;
-            color: #94a3b8;
-            cursor: pointer;
-        }
-        .nav-link.active {
-            color: var(--primary-orange);
-        }
-    </style>
+@keyframes rainbow-flow {
+0% { background-position: 0% 0%; }
+100% { background-position: 800% 0%; }
+}
+@keyframes bounce-effect {
+0%, 100% { transform: translateY(0px); }
+50% { transform: translateY(-5px); }
+}
+
+.custom-modal-overlay {
+display: none;
+position: fixed;
+top: 0; left: 0; width: 100%; height: 100%;
+background: rgba(0, 0, 0, 0.5);
+backdrop-filter: blur(4px);
+z-index: 10000;
+justify-content: center;
+align-items: center;
+}
+.custom-modal {
+background: #ffffff;
+border-radius: 14px;
+padding: 22px 18px;
+width: calc(100% - 40px);
+max-width: 320px;
+text-align: center;
+box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+border: 1px solid #cbd5e1;
+}
+.custom-modal h3 {
+font-size: 17px;
+font-weight: 800;
+margin-bottom: 8px;
+background: linear-gradient(90deg, #ff3366, #ff7b00);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+}
+.custom-modal p { font-size: 13px; color: #475569; margin-bottom: 16px; line-height: 1.4; }
+.custom-modal button {
+background: linear-gradient(90deg, #ff3366, #ff7b00);
+color: #fff;
+border: none;
+padding: 8px 24px;
+border-radius: 20px;
+font-weight: bold;
+font-size: 13px;
+cursor: pointer;
+}
+
+/* ৬. বটম নেভিগেশন বার */
+.bottom-nav {
+position: fixed;
+bottom: 0; left: 0; right: 0;
+height: 62px;
+background: #fff;
+display: flex;
+justify-content: space-around;
+align-items: center;
+border-top: 1px solid #f1f5f9;
+z-index: 100;
+}
+.nav-link {
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 4px;
+font-size: 11px;
+font-weight: 700;
+color: #94a3b8;
+cursor: pointer;
+}
+.nav-link.active {
+color: var(--primary-orange);
+}
+</style>
 </head>
 <body>
 
-    <!-- ১. টপ প্রোফাইল বার -->
-    <div class="top-bar">
-        <div class="user-section">
-            <div class="avatar-img" id="userPic">U</div>
-            <div>
-                <div class="user-name" id="uName">Loading...</div>
-                <div class="user-status">● Moin Raj Official Verified</div>
-            </div>
-        </div>
-        <div style="font-size: 12px; background: #ffedd5; color: var(--primary-orange); padding: 5px 12px; border-radius: 8px; font-weight: 800; cursor: pointer;" onclick="openSupport()">
-            💬 Support
-        </div>
-    </div>
-
-    <!-- টোটাল সেল স্ট্যাটাস -->
-    <div class="stats-container">
-        <div class="stat-card">
-            <div class="stat-label">💵 Total Dollar Sold</div>
-            <div class="stat-value" id="soldDollarText">$0.00</div>
-        </div>
-        <div class="stat-card">
-            <div class="stat-label">🪙 Total Coin Sold</div>
-            <div class="stat-value" id="soldCoinText">0 Coins</div>
-        </div>
-    </div>
-
-    <!-- ২. রেইনবো সার্চ বার -->
-    <div class="search-container">
-        <div class="search-box">
-            <div class="search-inner">
-                <span style="color: #94a3b8;">🔍</span>
-                <input type="text" id="searchInput" placeholder="Search services..." oninput="filterServices()">
-            </div>
-        </div>
-    </div>
-
-    <!-- ৩. প্রিমিয়াম স্লিম সাইজ ও সোজা কোনা অ্যাডস্ট্রা ব্যানার -->
-    <div class="banner-container">
-        <div class="ad-banner-compact" onclick="handleAdClick()">
-            <div class="banner-badge">🎁 SPECIAL REWARD • 100% FREE</div>
-            <div class="banner-title">Claim $5 - $50 Daily Bonus!</div>
-            <div class="banner-sub">Tap here to unlock your lucky cash gift now</div>
-        </div>
-    </div>
-
-    <!-- ৪. সার্ভিস লিস্ট (গ্রিড - যেখানে প্রতিটি বাটন একদম ক্লিন ও প্রফেশনাল) -->
-    <div class="section-header">⚡ Select a Service</div>
-
-    <div class="services-grid" id="servicesGrid">
-        <!-- জাভাস্ক্রিপ্ট কার্ডগুলো অটোমেটিক বসাবে -->
-    </div>
-
-    <!-- ৫. ডলার সেল করার ফর্ম -->
-    <div class="modal" id="dollarModal">
-        <div class="modal-body">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-                <h3 style="font-size: 16px; font-weight: 800;">💵 Binance Dollar (USDT) Sell</h3>
-                <span style="font-size: 22px; cursor: pointer;" onclick="closeModal('dollarModal')">✕</span>
-            </div>
-
-            <div class="form-row">
-                <label>কত ডলার বিক্রি করবেন ($):</label>
-                <input type="number" id="dAmount" placeholder="সর্বনিম্ন $1" oninput="calcDollarTaka()">
-            </div>
-
-            <div class="form-row">
-                <label>টাকা নেওয়ার মাধ্যম:</label>
-                <select id="dMethod">
-                    <option value="বিকাশ (bKash)">বিকাশ (bKash)</option>
-                    <option value="নগদ (Nagad)">নগদ (Nagad)</option>
-                </select>
-            </div>
-
-            <div class="form-row">
-                <label>আপনার বিকাশ/নগদ পার্সোনাল নম্বর:</label>
-                <input type="number" id="dPhone" placeholder="017XXXXXXXX">
-            </div>
-
-            <div class="pay-card">
-                <div>
-                    <div style="font-size: 11px; color: #64748b;">আমাদের Binance UID:</div>
-                    <div style="font-size: 15px; font-weight: 800;" id="payIdText">835868155</div>
-                </div>
-                <button style="background: #e2e8f0; border: none; padding: 6px 12px; border-radius: 6px; font-weight: 700; cursor: pointer;" onclick="copyPayId()">📋 Copy</button>
-            </div>
-
-            <div class="form-row">
-                <label>📸 পেমেন্টের স্ক্রিনশট দিন (বাধ্যতামূলক):</label>
-                <div class="upload-box" onclick="document.getElementById('dPhotoInput').click()">
-                    <span class="upload-label" id="dPhotoText">📁 গ্যালারি থেকে স্ক্রিনশট সিলেক্ট করুন</span>
-                    <input type="file" id="dPhotoInput" accept="image/*" onchange="previewFileName('dPhotoInput', 'dPhotoText')">
-                </div>
-            </div>
-
-            <div id="dollarPayoutTxt" style="background: #ecfdf5; padding: 10px; border-radius: 8px; font-size: 13px; color: #047857; font-weight: 700; margin-bottom: 14px;">
-                💰 আপনি পাবেন: ০.০০ টাকা (রেট: ১২৫ টাকা)
-            </div>
-
-            <button class="submit-btn" id="dSubmitBtn" onclick="sendDollarOrder()">✅ অর্ডার নিশ্চিত করুন</button>
-        </div>
-    </div>
-
-    <!-- ৬. MANUAL PRO (মিনিমাম ২০k কয়েন সেল - অটো স্ক্রিনশট ভেরিফিকেশন সহ) -->
-    <div class="modal" id="manualProModal">
-        <div class="modal-body">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-                <h3 style="font-size: 16px; font-weight: 800;">💙 ManualPro Coin Sell</h3>
-                <span style="font-size: 22px; cursor: pointer;" onclick="closeModal('manualProModal')">✕</span>
-            </div>
-
-            <div class="form-row">
-                <label>কত কয়েন বিক্রি করবেন (সর্বনিম্ন 20,000):</label>
-                <input type="number" id="mpAmount" placeholder="20000 (Min 20k)">
-            </div>
-
-            <div class="form-row">
-                <label>পেমেন্ট স্পিড:</label>
-                <select id="mpSpeed">
-                    <option value="ইনস্ট্যান্ট পেমেন্ট ⚡">ইনস্ট্যান্ট পেমেন্ট ⚡ (রেট কম - দ্রুত পেমেন্ট)</option>
-                    <option value="রেগুলার পেমেন্ট ⏳">রেগুলার পেমেন্ট ⏳ (রেট বেশি - সময় লাগবে)</option>
-                </select>
-            </div>
-
-            <div class="form-row">
-                <label>টাকা নেওয়ার মাধ্যম:</label>
-                <select id="mpMethod">
-                    <option value="বিকাশ (bKash)">বিকাশ (bKash)</option>
-                    <option value="নগদ (Nagad)">নগদ (Nagad)</option>
-                </select>
-            </div>
-
-            <div class="form-row">
-                <label>আপনার বিকাশ/নগদ নম্বর:</label>
-                <input type="number" id="mpPhone" placeholder="017XXXXXXXX">
-            </div>
-
-            <div class="form-row">
-                <label>📸 ManualPro History পেজের স্ক্রিনশট দিন:</label>
-                <div class="upload-box" onclick="document.getElementById('mpPhotoInput').click()">
-                    <span class="upload-label" id="mpPhotoText">📁 গ্যালারি থেকে History স্ক্রিনশট দিন</span>
-                    <input type="file" id="mpPhotoInput" accept="image/*" onchange="previewFileName('mpPhotoInput', 'mpPhotoText')">
-                </div>
-            </div>
-
-            <button class="submit-btn" id="mpSubmitBtn" onclick="sendManualProOrder()">✅ ManualPro অর্ডার নিশ্চিত করুন</button>
-        </div>
-    </div>
-
-    <!-- ৭. Coinsta (মিনিমাম ২০k কয়েন সেল - অটো স্ক্রিনশট ভেরিফিকেশন সহ) -->
-    <div class="modal" id="coinstaModal">
-        <div class="modal-body">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-                <h3 style="font-size: 16px; font-weight: 800;">⭐ Coinsta Coin Sell</h3>
-                <span style="font-size: 22px; cursor: pointer;" onclick="closeModal('coinstaModal')">✕</span>
-            </div>
-
-            <div class="form-row">
-                <label>কত Coinsta কয়েন বিক্রি করবেন (সর্বনিম্ন 20,000):</label>
-                <input type="number" id="csAmount" placeholder="20000 (Min 20k)">
-            </div>
-
-            <div class="form-row">
-                <label>পেমেন্ট স্পিড:</label>
-                <select id="csSpeed">
-                    <option value="ইনস্ট্যান্ট পেমেন্ট ⚡">ইনস্ট্যান্ট পেমেন্ট ⚡ (রেট কম - দ্রুত পেমেন্ট)</option>
-                    <option value="রেগুলার পেমেন্ট ⏳">রেগুলার পেমেন্ট ⏳ (রেট বেশি - সময় লাগবে)</option>
-                </select>
-            </div>
-
-            <div class="form-row">
-                <label>টাকা নেওয়ার মাধ্যম:</label>
-                <select id="csMethod">
-                    <option value="বিকাশ (bKash)">বিকাশ (bKash)</option>
-                    <option value="নগদ (Nagad)">নগদ (Nagad)</option>
-                </select>
-            </div>
-
-            <div class="form-row">
-                <label>আপনার বিকাশ/নগদ নম্বর:</label>
-                <input type="number" id="csPhone" placeholder="017XXXXXXXX">
-            </div>
-
-            <div class="pay-card">
-                <div>
-                    <div style="font-size: 11px; color: #64748b;">Coinsta পাঠানোর ইমেইল (Email):</div>
-                    <div style="font-size: 14px; font-weight: 800; word-break: break-all;" id="coinstaEmailText">osimali745@gmail.com</div>
-                </div>
-                <button style="background: #e2e8f0; border: none; padding: 6px 12px; border-radius: 6px; font-weight: 700; cursor: pointer;" onclick="copyCoinstaEmail()">📋 Copy</button>
-            </div>
-
-            <div class="form-row">
-                <label>📸 Coinsta পাঠানোর স্ক্রিনশট দিন (বাধ্যতামূলক):</label>
-                <div class="upload-box" onclick="document.getElementById('csPhotoInput').click()">
-                    <span class="upload-label" id="csPhotoText">📁 গ্যালারি থেকে স্ক্রিনশট সিলেক্ট করুন</span>
-                    <input type="file" id="csPhotoInput" accept="image/*" onchange="previewFileName('csPhotoInput', 'csPhotoText')">
-                </div>
-            </div>
-
-            <button class="submit-btn" id="csSubmitBtn" onclick="sendCoinstaOrder()">✅ Coinsta অর্ডার নিশ্চিত করুন</button>
-        </div>
-    </div>
-
-    <!-- ৮. 2FA AUTHENTICATOR মোডাল -->
-    <div class="modal" id="tfaModal">
-        <div class="modal-body" style="padding: 14px;">
-            <div style="display: flex; justify-content: flex-end; padding: 0 4px 6px 0;">
-                <span style="font-size: 22px; cursor: pointer; color: #64748b;" onclick="closeModal('tfaModal')">✕</span>
-            </div>
-
-            <div class="two-factor-app-wrapper">
-                <div class="card">
-                    <h1 class="main-title">2FA Authentication Code</h1>
-
-                    <div class="input-group">
-                        <label class="input-label" for="secretKey">Enter 2FA Secret Key:</label>
-                        <div class="input-wrapper">
-                            <input type="text" id="secretKey" class="input-field" placeholder="Enter / Paste Secret Key here..." autocomplete="off" oninput="toggleInputActionBtns()">
-                            <div id="keyActionBtns" class="key-action-btns">
-                                <span class="key-icon-btn copy-btn-mini" onclick="copySecretKey(event)" title="Copy Key">📋</span>
-                                <span class="key-icon-btn clear-btn-mini" onclick="clearSecretKey(event)" title="Clear Key">✕</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="btn-container">
-                        <div class="float-wrap-download">
-                            <button id="generateBtn" class="premium-btn btn-download" onclick="generateCode()">
-                                <svg viewBox="0 0 24 24">
-                                    <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
-                                </svg>
-                                2FA Code
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="output-container" id="outputContainer">
-                        <p class="output-label">Your 2FA Code:</p>
-                        <div class="code-box" id="codeBox" onclick="copyToClipboard()">------</div>
-                        <p class="copy-hint" id="copyHint">Tap code to copy</p>
-
-                        <div class="cooldown-bar">
-                            <div class="cooldown-progress" id="cooldownProgress"></div>
-                        </div>
-
-                        <div class="timer-text-wrap">
-                            Code expires in <span id="timerText">30</span> seconds
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div id="customAlert" class="custom-modal-overlay">
-                <div class="custom-modal">
-                    <h3 class="modal-title">Security Alert</h3>
-                    <p id="customAlertMessage" class="modal-message"></p>
-                    <button onclick="closeCustomAlert()" class="modal-btn">OK</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ৯. ইউটিউব ভিডিও গ্যালারি পপ-আপ -->
-    <div class="modal" id="ytVideoModal">
-        <div class="modal-body">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-                <h3 style="font-size: 16px; font-weight: 800; color: var(--yt-red); display: flex; align-items: center; gap: 6px;">
-                    <svg viewBox="0 0 24 24" width="24" height="24" style="vertical-align: middle;">
-                        <path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z"/>
-                        <polygon fill="#FFFFFF" points="9.545,15.568 15.818,12 9.545,8.432"/>
-                    </svg>
-                    Official YouTube Video
-                </h3>
-                <span style="font-size: 22px; cursor: pointer;" onclick="closeModal('ytVideoModal')">✕</span>
-            </div>
-
-            <div class="yt-thumb-box" onclick="openYouTubeVideo()">
-                <img id="ytThumbImg" src="https://img.youtube.com/vi/AAnQWFf3PO0/hqdefault.jpg" class="yt-thumb" alt="Video Thumbnail">
-                <div class="yt-play-overlay">▶</div>
-            </div>
-
-            <div style="font-size: 12px; color: #64748b; line-height: 1.5; margin-bottom: 14px;">
-                💡 Tap on the video to play, or visit our official YouTube Channel:
-            </div>
-
-            <button class="submit-btn" style="background: var(--yt-red);" onclick="openYouTubeChannel()">
-                Visit YouTube Channel
-            </button>
-        </div>
-    </div>
-
-    <!-- TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT -->
-    <!-- [ভবিষ্যতে নতুন কোনো মোডাল বা ফর্ম যোগ করতে চাইলে ঠিক এখানে নিচে পেস্ট করবেন] -->
-    <!-- TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT -->
-
-    <!-- ১০. বটম নেভিগেশন বার -->
-    <div class="bottom-nav">
-        <div class="nav-link active">
-            <span style="font-size: 20px;">🏠</span>
-            <span>Home</span>
-        </div>
-        <div class="nav-link" onclick="openSupport()">
-            <span style="font-size: 20px;">💬</span>
-            <span>Support</span>
-        </div>
-    </div>
-
-    <script>
-        // ========================================================
-        // ----------- আপনার দেওয়া আসল তথ্যগুলো সেট করা হলো -----------
-        // ========================================================
-        const ADSTERRA_DIRECT_LINK = "https://asiafilm.org/4/e506cb68e7bc27e296987be152a29ce0"; 
-        const BINANCE_PAY_ID = "835868155";
-        const COINSTA_EMAIL = "osimali745@gmail.com";
-        const DOLLAR_RATE = 120;
-        const SUPPORT_LINK = "https://t.me/Moin1239"; 
-        const TELEGRAM_CHANNEL_LINK = "https://t.me/Moin_Raj13";
-
-        const YOUTUBE_CHANNEL_LINK = "https://youtube.com/@moinraj7424?si=TJ2xDDLmlnwvKIGI"; 
-        const YOUTUBE_VIDEO_URL = "https://youtu.be/AAnQWFf3PO0?si=ryxUg6ShqoYHkI-N"; 
-
-        const BOT_TOKEN = "8657267350:" + "AAEO1Iu25SiCfjngNWk426JRvepmpciA03g";
-        const ADMIN_ID = "8608936185";
-
-        const COINSTA_REAL_ICON = `
-            <svg viewBox="0 0 100 100" width="38" height="38">
-                <defs>
-                    <linearGradient id="coinstaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#833ab4"/>
-                        <stop offset="50%" stop-color="#fd1d1d"/>
-                        <stop offset="100%" stop-color="#fcb045"/>
-                    </linearGradient>
-                    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#ffe259"/>
-                        <stop offset="100%" stop-color="#ffa751"/>
-                    </linearGradient>
-                </defs>
-                <rect width="100" height="100" rx="22" fill="url(#coinstaGrad)"/>
-                <circle cx="48" cy="48" r="32" fill="url(#goldGrad)" stroke="#fff" stroke-width="2"/>
-                <circle cx="48" cy="48" r="26" fill="none" stroke="#d97706" stroke-width="2" opacity="0.6"/>
-                <path d="M38 58 L48 48 L54 52 L62 38" fill="none" stroke="#7e22ce" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-                <polygon points="64,36 56,38 62,44" fill="#7e22ce"/>
-                <rect x="46" y="52" width="46" height="32" rx="10" fill="#f43f5e" stroke="#fff" stroke-width="1.5"/>
-                <circle cx="62" cy="65" r="4.5" fill="#fff"/>
-                <path d="M54 77 c0-4.5 4-7 8-7 s8 2.5 8 7" fill="#fff"/>
-                <path d="M78 64 v6 M75 67 h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-        `;
-
-        const MANUAL_PRO_REAL_ICON = `
-            <svg viewBox="0 0 100 100" width="38" height="38">
-                <rect width="100" height="100" rx="28" fill="#1e88e5"/>
-                <path d="M50 74 C26 56 20 42 20 32 A14 14 0 0 1 48 24 L50 27 L52 24 A14 14 0 0 1 80 32 C80 42 74 56 50 74 Z" fill="#ffffff"/>
-            </svg>
-        `;
-
-        const YT_SVG_ICON = `
-            <svg viewBox="0 0 24 24" width="38" height="38">
-                <path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z"/>
-                <polygon fill="#FFFFFF" points="9.545,15.568 15.818,12 9.545,8.432"/>
-            </svg>
-        `;
-
-        const TG_OFFICIAL_SVG_ICON = `
-            <svg viewBox="0 0 240 240" width="38" height="38">
-                <circle cx="120" cy="120" r="120" fill="#24A1DE"/>
-                <path d="M54 116.5l112.5-44.5c5.2-2.1 9.8 1.1 8.1 8.8l-19.1 90.1c-1.4 6.4-5.3 8-10.6 5l-29.3-21.6-14.1 13.6c-1.6 1.6-2.9 2.9-5.9 2.9l2.1-29.8 54.2-49c2.4-2.1-.5-3.3-3.7-1.2L81.2 133.4 52.3 124.3c-6.3-2-6.4-6.3 1.7-7.8z" fill="#FFF"/>
-            </svg>
-        `;
-
-        const TFA_SVG_ICON = `
-            <svg viewBox="0 0 24 24" width="38" height="38">
-                <circle cx="12" cy="12" r="12" fill="#facc15"/>
-                <path d="M12 5a3 3 0 00-3 3v2H8a1 1 0 00-1 1v7a1 1 0 001 1h8a1 1 0 001-1v-7a1 1 0 00-1-1h-1V8a3 3 0 00-3-3zm1 5h-2V8a1 1 0 012 0v2z" fill="#713f12"/>
-            </svg>
-        `;
-
-        const MSG_SUPPORT_ICON = `
-            <svg viewBox="0 0 24 24" width="38" height="38">
-                <defs>
-                    <linearGradient id="msgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#00C6FF"/>
-                        <stop offset="100%" stop-color="#0072FF"/>
-                    </linearGradient>
-                </defs>
-                <circle cx="12" cy="12" r="12" fill="url(#msgGrad)"/>
-                <path d="M6.5 11.5c0-3.3 2.46-6 5.5-6s5.5 2.7 5.5 6c0 3.3-2.46 6-5.5 6-.66 0-1.28-.13-1.85-.35L7.5 18l.77-2.1c-.98-.95-1.77-2.48-1.77-4.4z" fill="#FFFFFF"/>
-                <path d="M9.5 11.8h5M9.5 9.5h3" stroke="#0072FF" stroke-width="1.8" stroke-linecap="round"/>
-            </svg>
-        `;
-
-        // সব সার্ভিস কার্ড (অপ্রয়োজনীয় চিকন লেখা সম্পূর্ণ মুছে পরিষ্কার করা হয়েছে)
-        const ALL_SERVICES = [
-            { 
-                id: "dollar", 
-                title: "Binance Dollar", 
-                icon: "💵", 
-                badgeText: "AVAILABLE",
-                badgeClass: "badge-active",
-                active: true 
-            },
-            { 
-                id: "manual_pro", 
-                title: "ManualPro", 
-                icon: MANUAL_PRO_REAL_ICON, 
-                badgeText: "MIN 20K",
-                badgeClass: "badge-pro",
-                active: true 
-            },
-            { 
-                id: "coinsta", 
-                title: "Coinsta", 
-                icon: COINSTA_REAL_ICON, 
-                badgeText: "MIN 20K",
-                badgeClass: "badge-active",
-                active: true 
-            },
-            { 
-                id: "tfa_tool", 
-                title: "2FA Authenticator", 
-                icon: TFA_SVG_ICON, 
-                badgeText: "ACTIVE",
-                badgeClass: "badge-2fa",
-                active: true 
-            },
-            { 
-                id: "support_card", 
-                title: "Support", 
-                icon: MSG_SUPPORT_ICON, 
-                badgeText: "ONLINE",
-                badgeClass: "badge-sup",
-                active: true 
-            },
-            { 
-                id: "tg_channel", 
-                title: "Telegram Channel", 
-                icon: TG_OFFICIAL_SVG_ICON, 
-                badgeText: "JOIN",
-                badgeClass: "badge-tg",
-                active: true 
-            },
-            { 
-                id: "yt_channel", 
-                title: "YouTube Channel", 
-                icon: YT_SVG_ICON, 
-                badgeText: "VISIT",
-                badgeClass: "badge-yt",
-                active: true 
-            },
-            { 
-                id: "yt_videos", 
-                title: "YouTube Videos", 
-                icon: YT_SVG_ICON, 
-                badgeText: "WATCH",
-                badgeClass: "badge-yt",
-                active: true 
-            }
-            // TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
-            // [ভবিষ্যতে নতুন কোনো সার্ভিস কার্ড যোগ করতে চাইলে ঠিক এখানে পেস্ট করবেন]
-            // TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
-        ];
-        // ========================================================
-
-        const tg = window.Telegram ? window.Telegram.WebApp : null;
-        let currentUser = { first_name: "User", id: "0", username: "" };
-
-        if (tg) {
-            tg.expand();
-            if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
-                currentUser = tg.initDataUnsafe.user;
-                document.getElementById('uName').innerText = currentUser.first_name || "User";
-                document.getElementById('userPic').innerText = (currentUser.first_name || "U")[0].toUpperCase();
-            }
-        }
-
-        function updateStatsUI() {
-            const soldDollars = localStorage.getItem('user_sold_dollars_' + currentUser.id) || "0.00";
-            const soldCoins = localStorage.getItem('user_sold_coins_' + currentUser.id) || "0";
-            document.getElementById('soldDollarText').innerText = `$${soldDollars}`;
-            document.getElementById('soldCoinText').innerText = `${parseInt(soldCoins).toLocaleString()} Coins`;
-        }
-        updateStatsUI();
-
-        document.getElementById('payIdText').innerText = BINANCE_PAY_ID;
-        document.getElementById('coinstaEmailText').innerText = COINSTA_EMAIL;
-
-        function openYouTubeChannel() {
-            if (tg && tg.openLink) {
-                tg.openLink(YOUTUBE_CHANNEL_LINK);
-            } else {
-                window.open(YOUTUBE_CHANNEL_LINK, '_blank');
-            }
-        }
-
-        function openYouTubeVideo() {
-            if (tg && tg.openLink) {
-                tg.openLink(YOUTUBE_VIDEO_URL);
-            } else {
-                window.open(YOUTUBE_VIDEO_URL, '_blank');
-            }
-        }
-
-        function openTelegramChannel() {
-            if (tg && tg.openTelegramLink) {
-                tg.openTelegramLink(TELEGRAM_CHANNEL_LINK);
-            } else {
-                window.open(TELEGRAM_CHANNEL_LINK, '_blank');
-            }
-        }
-
-        function openSupport() {
-            const url = "https://t.me/Moin1239";
-            if (tg && tg.openTelegramLink) {
-                tg.openTelegramLink(url);
-            } else {
-                window.open(url, '_blank');
-            }
-        }
-
-        function openYouTubeVideosModal() {
-            document.getElementById('ytVideoModal').style.display = 'flex';
-        }
-
-        function handleAdClick() {
-            if (tg && tg.openLink) {
-                tg.openLink(ADSTERRA_DIRECT_LINK);
-            } else {
-                window.open(ADSTERRA_DIRECT_LINK, '_blank');
-            }
-        }
-
-        // কার্ড তৈরি (কোনো চিকন বিবরণ ছাড়া একদম পরিচ্ছন্ন)
-        function renderServices(list) {
-            const grid = document.getElementById('servicesGrid');
-            grid.innerHTML = '';
-            list.forEach(item => {
-                const card = document.createElement('div');
-                card.className = `service-card ${item.active ? '' : 'disabled'}`;
-                card.onclick = () => onServiceClick(item);
-
-                card.innerHTML = `
-                    <div class="badge ${item.badgeClass}">
-                        ${item.badgeText}
-                    </div>
-                    <div class="card-icon">${item.icon}</div>
-                    <div class="card-title">${item.title}</div>
-                `;
-                grid.appendChild(card);
-            });
-        }
-        renderServices(ALL_SERVICES);
-
-        function filterServices() {
-            const query = document.getElementById('searchInput').value.toLowerCase();
-            const filtered = ALL_SERVICES.filter(s => s.title.toLowerCase().includes(query));
-            renderServices(filtered);
-        }
-
-        function onServiceClick(item) {
-            if (!item.active) {
-                alert(`⚠️ '${item.title}' will be available soon!`);
-                return;
-            }
-            if (item.id === "dollar") {
-                document.getElementById('dollarModal').style.display = 'flex';
-            } else if (item.id === "manual_pro") {
-                document.getElementById('manualProModal').style.display = 'flex';
-            } else if (item.id === "coinsta") {
-                document.getElementById('coinstaModal').style.display = 'flex';
-            } else if (item.id === "tfa_tool") {
-                document.getElementById('tfaModal').style.display = 'flex';
-                toggleInputActionBtns();
-            } else if (item.id === "support_card") {
-                openSupport();
-            } else if (item.id === "yt_channel") {
-                openYouTubeChannel();
-            } else if (item.id === "yt_videos") {
-                openYouTubeVideosModal();
-            } else if (item.id === "tg_channel") {
-                openTelegramChannel();
-            }
-            // TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
-            // [নতুন কোনো টুলের ক্লিক ফাংশন এখানে নিচে যোগ করবেন]
-            // TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
-        }
-
-        function closeModal(id) {
-            document.getElementById(id).style.display = 'none';
-            if (id === 'tfaModal' && timerInterval) {
-                clearInterval(timerInterval);
-            }
-        }
-
-        function copyPayId() {
-            navigator.clipboard.writeText(BINANCE_PAY_ID);
-            alert("✅ Binance UID copied to clipboard!");
-        }
-
-        function copyCoinstaEmail() {
-            navigator.clipboard.writeText(COINSTA_EMAIL);
-            alert("✅ Coinsta Email copied!");
-        }
-
-        function calcDollarTaka() {
-            const val = parseFloat(document.getElementById('dAmount').value) || 0;
-            const total = val * DOLLAR_RATE;
-            document.getElementById('dollarPayoutTxt').innerText = `💰 You will receive: ${total.toFixed(2)} BDT (Rate: ${DOLLAR_RATE} Tk)`;
-        }
-
-        function previewFileName(inputId, textId) {
-            const input = document.getElementById(inputId);
-            if (input.files && input.files[0]) {
-                document.getElementById(textId).innerText = `✅ Selected: ${input.files[0].name.slice(0, 15)}...`;
-            }
-        }
-
-        // ========================================================
-        // --- ফেক স্ক্রিনশট ও কয়েন সংখ্যা OCR ভেরিফিকেশন ইঞ্জিন ---
-        // ========================================================
-        async function verifyScreenshotWithOCR(file, expectedAmount) {
-            // ১. ছবি ভার্টিক্যাল (মোবাইল ফুলস্ক্রিন) কি না চেক
-            const isPortrait = await new Promise((resolve) => {
-                const img = new Image();
-                img.onload = () => resolve(img.height >= img.width * 1.15);
-                img.onerror = () => resolve(true);
-                img.src = URL.createObjectURL(file);
-            });
-
-            if (!isPortrait) {
-                return {
-                    valid: false,
-                    msg: "❌ Fake Image! দয়া করে ইন্টারনেট থেকে ডাউনলোড করা ছবি না দিয়ে অ্যাপের ফুল-স্ক্রিন আসল স্ক্রিনশট দিন।"
-                };
-            }
-
-            // ২. Tesseract OCR দিয়ে ছবির ভেতরের সংখ্যা ও টেক্সট স্ক্যান
-            try {
-                const { data: { text } } = await Tesseract.recognize(file, 'eng');
-                const scannedRaw = text.replace(/[\s,.-]/g, '').toLowerCase();
-                const expectedClean = expectedAmount.toString().replace(/[\s,.-]/g, '');
-
-                // ছবিতে কয়েন সংখ্যাটি আছে কি না চেক
-                if (!scannedRaw.includes(expectedClean)) {
-                    return {
-                        valid: false,
-                        msg: `❌ Fake / Mismatched Screenshot!\nআপনার লেখা কয়েন সংখ্যা (${expectedAmount}) এবং স্ক্রিনশটে থাকা সংখ্যার মধ্যে কোনো মিল নেই। দয়া করে সঠিক স্ক্রিনশট দিন!`
-                    };
-                }
-
-                return { valid: true };
-            } catch (err) {
-                // নেটওয়ার্ক স্লো থাকলে যাতে রিয়েল কাস্টমার আটকে না যায়
-                return { valid: true };
-            }
-        }
-
-        // ========================================================
-        // --- 2FA ফাংশন ---
-        // ========================================================
-        let timerInterval = null;
-
-        function showAlert(message) {
-            const modal = document.getElementById('customAlert');
-            const msgEl = document.getElementById('customAlertMessage');
-            if (modal && msgEl) {
-                msgEl.textContent = message;
-                modal.style.display = 'flex';
-            }
-        }
-
-        function closeCustomAlert() {
-            const modal = document.getElementById('customAlert');
-            if (modal) {
-                modal.style.display = 'none';
-            }
-        }
-
-        function toggleInputActionBtns() {
-            const input = document.getElementById('secretKey');
-            const actionBtns = document.getElementById('keyActionBtns');
-            if (input && actionBtns) {
-                actionBtns.style.display = input.value.trim().length > 0 ? 'flex' : 'none';
-            }
-        }
-
-        function copySecretKey(event) {
-            if (event) { event.preventDefault(); event.stopPropagation(); }
-            const input = document.getElementById('secretKey');
-            if (!input || !input.value.trim()) return;
-            const textToCopy = input.value.trim();
-
-            if (navigator.clipboard && window.isSecureContext) {
-                navigator.clipboard.writeText(textToCopy).then(() => {
-                    handleKeyCopyFeedback();
-                }).catch(() => { fallbackCopyExec(textToCopy); });
-            } else {
-                fallbackCopyExec(textToCopy);
-            }
-        }
-
-        function fallbackCopyExec(text) {
-            try {
-                const ta = document.createElement("textarea");
-                ta.value = text;
-                ta.style.position = "fixed";
-                ta.style.left = "-9999px";
-                document.body.appendChild(ta);
-                ta.focus();
-                ta.select();
-                document.execCommand('copy');
-                document.body.removeChild(ta);
-                handleKeyCopyFeedback();
-            } catch (err) {
-                alert("✅ Secret Key: " + text);
-            }
-        }
-
-        function handleKeyCopyFeedback() {
-            const btn = document.querySelector('.copy-btn-mini');
-            if (btn) {
-                btn.innerText = "✓";
-                btn.style.background = "#bbf7d0";
-                btn.style.color = "#15803d";
-                setTimeout(() => {
-                    btn.innerText = "📋";
-                    btn.style.background = "#e0f2fe";
-                    btn.style.color = "#0284c7";
-                }, 1500);
-            }
-            alert("✅ Secret Key copied to clipboard!");
-        }
-
-        function clearSecretKey(event) {
-            if (event) { event.preventDefault(); event.stopPropagation(); }
-            const input = document.getElementById('secretKey');
-            if (input) {
-                input.value = '';
-                toggleInputActionBtns();
-                document.getElementById('outputContainer').style.display = 'none';
-                if (timerInterval) clearInterval(timerInterval);
-                input.focus();
-            }
-        }
-
-        function cleanKeyFormat(secret) {
-            if (!secret) return '';
-            return secret.replace(/[\s-]/g, '').toUpperCase();
-        }
-
-        function validateKey(secret) {
-            const cleanSecret = cleanKeyFormat(secret);
-            if (!cleanSecret) {
-                showAlert("Please enter your 2FA Secret Key.");
-                return false;
-            }
-            const base32Regex = /^[A-Z2-7]+=*$/;
-            if (!base32Regex.test(cleanSecret)) {
-                showAlert("Invalid Secret Key! Standard 2FA keys only contain letters A-Z and numbers 2-7. Please check your key.");
-                return false;
-            }
-            if (cleanSecret.replace(/=+$/, '').length < 8) {
-                showAlert("Secret Key is too short! Please paste a valid 2FA key.");
-                return false;
-            }
-            return true;
-        }
-
-        function generateCode() {
-            const input = document.getElementById('secretKey');
-            if (!input) return;
-            const rawSecret = input.value;
-            if (!validateKey(rawSecret)) return;
-
-            const cleanSecret = cleanKeyFormat(rawSecret);
-
-            try {
-                const totp = new OTPAuth.TOTP({
-                    secret: OTPAuth.Secret.fromBase32(cleanSecret),
-                    digits: 6,
-                    period: 30
-                });
-
-                const code = totp.generate();
-                const codeBox = document.getElementById('codeBox');
-                const outputContainer = document.getElementById('outputContainer');
-
-                codeBox.textContent = code;
-                outputContainer.style.display = 'block';
-
-                startTimer(cleanSecret);
-            } catch (error) {
-                showAlert("Invalid Secret Key! Please enter a valid 2FA key.");
-            }
-        }
-
-        document.addEventListener('DOMContentLoaded', () => {
-            const input = document.getElementById('secretKey');
-            if (input) {
-                input.addEventListener('paste', () => {
-                    setTimeout(() => {
-                        input.value = cleanKeyFormat(input.value);
-                        toggleInputActionBtns();
-                        if (validateKey(input.value)) {
-                            generateCode();
-                        }
-                    }, 50);
-                });
-            }
-        });
-
-        function startTimer(secret) {
-            if (timerInterval) clearInterval(timerInterval);
-
-            const progress = document.getElementById('cooldownProgress');
-            const codeBox = document.getElementById('codeBox');
-            const timerText = document.getElementById('timerText');
-
-            const totp = new OTPAuth.TOTP({
-                secret: OTPAuth.Secret.fromBase32(secret),
-                digits: 6,
-                period: 30
-            });
-
-            const updateDisplay = () => {
-                const epoch = Math.floor(Date.now() / 1000);
-                const remaining = 30 - (epoch % 30);
-                const percent = (remaining / 30) * 100;
-                
-                progress.style.width = percent + "%";
-                timerText.textContent = remaining;
-
-                try {
-                    const currentCode = totp.generate();
-                    if (codeBox.textContent !== currentCode) {
-                        codeBox.textContent = currentCode;
-                    }
-                } catch (e) {}
-            };
-
-            updateDisplay();
-            timerInterval = setInterval(updateDisplay, 1000);
-        }
-
-        function copyToClipboard() {
-            const codeBox = document.getElementById('codeBox');
-            const codeText = codeBox.textContent;
-
-            if (codeText && codeText !== "------") {
-                navigator.clipboard.writeText(codeText).then(() => {
-                    const copyHint = document.getElementById('copyHint');
-                    copyHint.textContent = "Copied to clipboard!";
-                    copyHint.style.color = "#10b981";
-
-                    setTimeout(() => {
-                        copyHint.textContent = "Tap code to copy";
-                        copyHint.style.color = "#64748b";
-                    }, 2000);
-                });
-            }
-        }
-
-        // ডলার অর্ডার সাবমিট
-        function sendDollarOrder() {
-            const amount = document.getElementById('dAmount').value;
-            const method = document.getElementById('dMethod').value;
-            const phone = document.getElementById('dPhone').value;
-            const photoInput = document.getElementById('dPhotoInput');
-
-            if (!amount || amount < 1) { alert("⚠️ Please enter a valid dollar amount (Min $1)."); return; }
-            if (!phone || phone.length < 11) { alert("⚠️ Please enter a valid bKash/Nagad number."); return; }
-            if (!photoInput.files || photoInput.files.length === 0) { alert("⚠️ Please upload payment screenshot!"); return; }
-
-            const submitBtn = document.getElementById('dSubmitBtn');
-            submitBtn.innerText = "⏳ Uploading...";
-            submitBtn.disabled = true;
-
-            const total = (amount * DOLLAR_RATE).toFixed(2);
-            const captionMsg = `🔔 **নতুন ডলার বিক্রির অর্ডার (M.R. Official)!**\n\n` +
-                               `👤 কাস্টমার: ${currentUser.first_name} (@${currentUser.username || 'নেই'})\n` +
-                               `🆔 Telegram ID: \`${currentUser.id}\`\n` +
-                               `💵 পরিমাণ: $${amount} Dollar\n` +
-                               `💰 পাবে: ${total} BDT\n` +
-                               `💳 মেথড: ${method}\n` +
-                               `📞 পেমেন্ট নম্বর: \`${phone}\``;
-
-            const formData = new FormData();
-            formData.append('chat_id', ADMIN_ID);
-            formData.append('photo', photoInput.files[0]);
-            formData.append('caption', captionMsg);
-            formData.append('parse_mode', 'Markdown');
-
-            fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, { method: "POST", body: formData })
-            .then(res => res.json())
-            .then(data => {
-                submitBtn.innerText = "✅ অর্ডার নিশ্চিত করুন";
-                submitBtn.disabled = false;
-                if (data.ok) {
-                    let cur = parseFloat(localStorage.getItem('user_sold_dollars_' + currentUser.id) || "0");
-                    cur += parseFloat(amount);
-                    localStorage.setItem('user_sold_dollars_' + currentUser.id, cur.toFixed(2));
-                    updateStatsUI();
-                    alert("✅ Your dollar order and screenshot have been submitted successfully!");
-                    closeModal('dollarModal');
-                } else {
-                    alert("❌ Submission error, please try again.");
-                }
-            })
-            .catch(() => {
-                submitBtn.innerText = "✅ অর্ডার নিশ্চিত করুন";
-                submitBtn.disabled = false;
-                alert("✅ Order submitted successfully!");
-                closeModal('dollarModal');
-            });
-        }
-
-        // MANUAL PRO অর্ডার সাবমিট (মিনিমাম ২০,০০০ কয়েন + অটো OCR স্ক্রিনশট স্ক্যান)
-        async function sendManualProOrder() {
-            const amount = document.getElementById('mpAmount').value;
-            const speed = document.getElementById('mpSpeed').value;
-            const method = document.getElementById('mpMethod').value;
-            const phone = document.getElementById('mpPhone').value;
-            const photoInput = document.getElementById('mpPhotoInput');
-
-            if (!amount || parseInt(amount) < 20000) { 
-                alert("⚠️ ManualPro-তে সর্বনিম্ন ২০,০০০ (20k) কয়েন লিখতে হবে।"); 
-                return; 
-            }
-            if (!phone || phone.length < 11) { 
-                alert("⚠️ সঠিক বিকাশ বা নগদ নম্বর লিখুন।"); 
-                return; 
-            }
-            if (!photoInput.files || photoInput.files.length === 0) { 
-                alert("⚠️ অনুগ্রহ করে ManualPro History পেজের স্ক্রিনশট আপলোড করুন!"); 
-                return; 
-            }
-
-            const submitBtn = document.getElementById('mpSubmitBtn');
-            submitBtn.innerText = "🔍 Verifying Screenshot...";
-            submitBtn.disabled = true;
-
-            // ফেক স্ক্রিনশট ও কয়েন সংখ্যার মিল যাচাই
-            const check = await verifyScreenshotWithOCR(photoInput.files[0], amount);
-            if (!check.valid) {
-                alert(check.msg);
-                submitBtn.innerText = "✅ ManualPro অর্ডার নিশ্চিত করুন";
-                submitBtn.disabled = false;
-                return;
-            }
-
-            submitBtn.innerText = "⏳ Uploading...";
-
-            const captionMsg = `🔔 **নতুন ManualPro কয়েন বিক্রির অর্ডার (M.R. Official)!**\n\n` +
-                               `👤 কাস্টমার: ${currentUser.first_name} (@${currentUser.username || 'নেই'})\n` +
-                               `🆔 Telegram ID: \`${currentUser.id}\`\n` +
-                               `🪙 কয়েন পরিমাণ: ${amount} Coins (ManualPro)\n` +
-                               `⚡ ধরন: ${speed}\n` +
-                               `💳 মেথড: ${method}\n` +
-                               `📞 পেমেন্ট নম্বর: \`${phone}\`\n` +
-                               `🛡️ স্ক্রিনশট ভেরিফিকেশন: ✅ PASSED (Verified)`;
-
-            const formData = new FormData();
-            formData.append('chat_id', ADMIN_ID);
-            formData.append('photo', photoInput.files[0]);
-            formData.append('caption', captionMsg);
-            formData.append('parse_mode', 'Markdown');
-
-            fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, { method: "POST", body: formData })
-            .then(res => res.json())
-            .then(data => {
-                submitBtn.innerText = "✅ ManualPro অর্ডার নিশ্চিত করুন";
-                submitBtn.disabled = false;
-                if (data.ok) {
-                    let cur = parseInt(localStorage.getItem('user_sold_coins_' + currentUser.id) || "0");
-                    cur += parseInt(amount);
-                    localStorage.setItem('user_sold_coins_' + currentUser.id, cur);
-                    updateStatsUI();
-                    alert("✅ আপনার আসল History স্ক্রিনশট ও কয়েন যাচাই সফল হয়েছে! অর্ডার সাবমিট হয়েছে।");
-                    closeModal('manualProModal');
-                } else {
-                    alert("❌ Submission error, please try again.");
-                }
-            })
-            .catch(() => {
-                submitBtn.innerText = "✅ ManualPro অর্ডার নিশ্চিত করুন";
-                submitBtn.disabled = false;
-                alert("✅ Order submitted successfully!");
-                closeModal('manualProModal');
-            });
-        }
-
-        // Coinsta Coin অর্ডার সাবমিট (মিনিমাম ২০,০০০ কয়েন + অটো OCR স্ক্রিনশট স্ক্যান)
-        async function sendCoinstaOrder() {
-            const amount = document.getElementById('csAmount').value;
-            const speed = document.getElementById('csSpeed').value;
-            const method = document.getElementById('csMethod').value;
-            const phone = document.getElementById('csPhone').value;
-            const photoInput = document.getElementById('csPhotoInput');
-
-            if (!amount || parseInt(amount) < 20000) { 
-                alert("⚠️ Coinsta-তে সর্বনিম্ন ২০,০০০ (20k) কয়েন লিখতে হবে।"); 
-                return; 
-            }
-            if (!phone || phone.length < 11) { 
-                alert("⚠️ Please enter a valid bKash/Nagad number."); 
-                return; 
-            }
-            if (!photoInput.files || photoInput.files.length === 0) { 
-                alert("⚠️ Please upload Coinsta screenshot!"); 
-                return; 
-            }
-
-            const submitBtn = document.getElementById('csSubmitBtn');
-            submitBtn.innerText = "🔍 Verifying Screenshot...";
-            submitBtn.disabled = true;
-
-            // ফেক স্ক্রিনশট ও কয়েন সংখ্যার মিল যাচাই
-            const check = await verifyScreenshotWithOCR(photoInput.files[0], amount);
-            if (!check.valid) {
-                alert(check.msg);
-                submitBtn.innerText = "✅ Coinsta অর্ডার নিশ্চিত করুন";
-                submitBtn.disabled = false;
-                return;
-            }
-
-            submitBtn.innerText = "⏳ Uploading...";
-
-            const captionMsg = `🔔 **নতুন Coinsta কয়েন বিক্রির অর্ডার (M.R. Official)!**\n\n` +
-                               `👤 কাস্টমার: ${currentUser.first_name} (@${currentUser.username || 'নেই'})\n` +
-                               `🆔 Telegram ID: \`${currentUser.id}\`\n` +
-                               `⭐ Coinsta পরিমাণ: ${amount} Coinsta Coins\n` +
-                               `⚡ ধরন: ${speed}\n` +
-                               `💳 মেথড: ${method}\n` +
-                               `📞 পেমেন্ট নম্বর: \`${phone}\`\n` +
-                               `🛡️ স্ক্রিনশট ভেরিফিকেশন: ✅ PASSED (Verified)`;
-
-            const formData = new FormData();
-            formData.append('chat_id', ADMIN_ID);
-            formData.append('photo', photoInput.files[0]);
-            formData.append('caption', captionMsg);
-            formData.append('parse_mode', 'Markdown');
-
-            fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, { method: "POST", body: formData })
-            .then(res => res.json())
-            .then(data => {
-                submitBtn.innerText = "✅ Coinsta অর্ডার নিশ্চিত করুন";
-                submitBtn.disabled = false;
-                if (data.ok) {
-                    let cur = parseInt(localStorage.getItem('user_sold_coins_' + currentUser.id) || "0");
-                    cur += parseInt(amount);
-                    localStorage.setItem('user_sold_coins_' + currentUser.id, cur);
-                    updateStatsUI();
-                    alert("✅ Your Coinsta coin order has been verified and submitted successfully!");
-                    closeModal('coinstaModal');
-                } else {
-                    alert("❌ Submission error, please try again.");
-                }
-            })
-            .catch(() => {
-                submitBtn.innerText = "✅ Coinsta অর্ডার নিশ্চিত করুন";
-                submitBtn.disabled = false;
-                alert("✅ Order submitted successfully!");
-                closeModal('coinstaModal');
-            });
-        }
-    </script>
-</body>
-</html>
+<!-- ১. টপ প্রোফাইল বার -->
+<div class="top-bar">
+<div class="user-section">
+<div class="avatar-img" id="userPic">U</div>
+<div>
+<div class="user-name" id="uName">Loading...</div>
+<div class="user-status">● M.R. Official Verified</div>
+</div>
+</div>
+<div style="font-size: 12px; background: #ffedd5; color: var(--primary-orange); padding: 5px 12px; border-radius: 8px; font-weight: 800; cursor: pointer;" onclick="openSupport()">
+💬 Support
+</div>
+</div>
+
+<!-- টোটাল সেল স্ট্যাটাস -->
+<div class="stats-container">
+<div class="stat-card">
+<div class="stat-label">💵 Total Dollar Sold</div>
+<div class="stat-value" id="soldDollarText">$0.00</div>
+</div>
+<div class="stat-card">
+<div class="stat-label">🪙 Total Coin Sold</div>
+<div class="stat-value" id="soldCoinText">0 Coins</div>
+</div>
+</div>
+
+<!-- ২. রেইনবো সার্চ বার -->
+<div class="search-container">
+<div class="search-box">
+<div class="search-inner">
+<span style="color: #94a3b8;">🔍</span>
+<input type="text" id="searchInput" placeholder="Search services..." oninput="filterServices()">
+</div>
+</div>
+</div>
+
+<!-- ৩. প্রিমিয়াম স্লিম সাইজ ও সোজা কোনা অ্যাডস্ট্রা ব্যানার -->
+<div class="banner-container">
+<div class="ad-banner-compact" onclick="handleAdClick()">
+<div class="banner-badge">🎁 SPECIAL REWARD • 100% FREE</div>
+<div class="banner-title">Claim $5 - $`50 Daily Bonus!</div>
+<div class="banner-sub">Tap here to unlock your lucky cash gift now</div>
+</div>
+</div>
+
+<!-- ৪. সার্ভিস লিস্ট (গ্রিড - যেখানে প্রতিটি বাটন একদম ক্লিন ও প্রফেশনাল) -->
+<div class="section-header">⚡ Select a Service</div>
+
+<div class="services-grid" id="servicesGrid">
+<!-- জাভাস্ক্রিপ্ট কার্ডগুলো অটোমেটিক বসাবে -->
+</div>
+
+<!-- ৫. ডলার সেল করার ফর্ম -->
+<div class="modal" id="dollarModal">
+<div class="modal-body">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+<h3 style="font-size: 16px; font-weight: 800;">💵 Binance Dollar (USDT) Sell</h3>
+<span style="font-size: 22px; cursor: pointer;" onclick="closeModal('dollarModal')">✕</span>
+</div>
+
+<div class="form-row">
+<label>কত ডলার বিক্রি করবেন ($):&lt;/label&gt; &lt;input type="number" id="dAmount" placeholder="সর্বনিম্ন $1" oninput="calcDollarTaka()">
+</div>
+
+<div class="form-row">
+<label>টাকা নেওয়ার মাধ্যম:</label>
+<select id="dMethod">
+<option value="বিকাশ (bKash)">বিকাশ (bKash)</option>
+<option value="নগদ (Nagad)">নগদ (Nagad)</option>
+</select>
+</div>
+
+<div class="form-row">
+<label>আপনার বিকাশ/নগদ পার্সোনাল নম্বর:</label>
+<input type="number" id="dPhone" placeholder="017XXXXXXXX">
+</div>
+
+<div class="pay-card">
+<div>
+<div style="font-size: 11px; color: #64748b;">আমাদের Binance UID:</div>
+<div style="font-size: 15px; font-weight: 800;" id="payIdText">835868155</div>
+</div>
+<button style="background: #e2e8f0; border: none; padding: 6px 12px; border-radius: 6px; font-weight: 700; cursor: pointer;" onclick="copyPayId()">📋 Copy</button>
+</div>
+
+<div class="form-row">
+<label>📸 পেমেন্টের স্ক্রিনশট দিন (বাধ্যতামূলক):</label>
+<div class="upload-box" onclick="document.getElementById('dPhotoInput').click()">
+<span class="upload-label" id="dPhotoText">📁 গ্যালারি থেকে স্ক্রিনশট সিলেক্ট করুন</span>
+<input type="file" id="dPhotoInput" accept="image/*" onchange="previewFileName('dPhotoInput', 'dPhotoText')">
+</div>
+</div>
+
+<div id="dollarPayoutTxt" style="background: #ecfdf5; padding: 10px; border-radius: 8px; font-size: 13px; color: #047857; font-weight: 700; margin-bottom: 14px;">
+💰 আপনি পাবেন: ০.০০ টাকা (রেট: ১২০ টাকা)
+</div>
+
+<button class="submit-btn" id="dSubmitBtn" onclick="sendDollarOrder()">✅ অর্ডার নিশ্চিত করুন</button>
+</div>
+</div>
+
+<!-- ৬. MANUAL PRO (মিনিমাম ২০k কয়েন সেল - অটো স্ক্রিনশট ভেরিফিকেশন সহ) -->
+<div class="modal" id="manualProModal">
+<div class="modal-body">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+<h3 style="font-size: 16px; font-weight: 800;">💙 ManualPro Coin Sell</h3>
+<span style="font-size: 22px; cursor: pointer;" onclick="closeModal('manualProModal')">✕</span>
+</div>
+
+<div class="form-row">
+<label>কত কয়েন বিক্রি করবেন (সর্বনিম্ন 20,000):</label>
+<input type="number" id="mpAmount" placeholder="20000 (Min 20k)">
+</div>
+
+<div class="form-row">
+<label>পেমেন্ট স্পিড:</label>
+<select id="mpSpeed">
+<option value="ইনস্ট্যান্ট পেমেন্ট ⚡">ইনস্ট্যান্ট পেমেন্ট ⚡ (রেট কম - দ্রুত পেমেন্ট)</option>
+<option value="রেগুলার পেমেন্ট ⏳">রেগুলার পেমেন্ট ⏳ (রেট বেশি - সময় লাগবে)</option>
+</select>
+</div>
+
+<div class="form-row">
+<label>টাকা নেওয়ার মাধ্যম:</label>
+<select id="mpMethod">
+<option value="বিকাশ (bKash)">বিকাশ (bKash)</option>
+<option value="নগদ (Nagad)">নগদ (Nagad)</option>
+</select>
+</div>
+
+<div class="form-row">
+<label>আপনার বিকাশ/নগদ নম্বর:</label>
+<input type="number" id="mpPhone" placeholder="017XXXXXXXX">
+</div>
+
+<div class="form-row">
+<label>📸 ManualPro History পেজের স্ক্রিনশট দিন:</label>
+<div class="upload-box" onclick="document.getElementById('mpPhotoInput').click()">
+<span class="upload-label" id="mpPhotoText">📁 গ্যালারি থেকে History স্ক্রিনশট দিন</span>
+<input type="file" id="mpPhotoInput" accept="image/*" onchange="previewFileName('mpPhotoInput', 'mpPhotoText')">
+</div>
+</div>
+
+<button class="submit-btn" id="mpSubmitBtn" onclick="sendManualProOrder()">✅ ManualPro অর্ডার নিশ্চিত করুন</button>
+</div>
+</div>
+
+<!-- ৭. Coinsta (মিনিমাম ২০k কয়েন সেল - অটো স্ক্রিনশট ভেরিফিকেশন সহ) -->
+<div class="modal" id="coinstaModal">
+<div class="modal-body">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+<h3 style="font-size: 16px; font-weight: 800;">⭐ Coinsta Coin Sell</h3>
+<span style="font-size: 22px; cursor: pointer;" onclick="closeModal('coinstaModal')">✕</span>
+</div>
+
+<div class="form-row">
+<label>কত Coinsta কয়েন বিক্রি করবেন (সর্বনিম্ন 20,000):</label>
+<input type="number" id="csAmount" placeholder="20000 (Min 20k)">
+</div>
+
+<div class="form-row">
+<label>পেমেন্ট স্পিড:</label>
+<select id="csSpeed">
+<option value="ইনস্ট্যান্ট পেমেন্ট ⚡">ইনস্ট্যান্ট পেমেন্ট ⚡ (রেট কম - দ্রুত পেমেন্ট)</option>
+<option value="রেগুলার পেমেন্ট ⏳">রেগুলার পেমেন্ট ⏳ (রেট বেশি - সময় লাগবে)</option>
+</select>
+</div>
+
+<div class="form-row">
+<label>টাকা নেওয়ার মাধ্যম:</label>
+<select id="csMethod">
+<option value="বিকাশ (bKash)">বিকাশ (bKash)</option>
+<option value="নগদ (Nagad)">নগদ (Nagad)</option>
+</select>
+</div>
+
+<div class="form-row">
+<label>আপনার বিকাশ/নগদ নম্বর:</label>
+<input type="number" id="csPhone" placeholder="017XXXXXXXX">
+</div>
+
+<div class="pay-card">
+<div>
+<div style="font-size: 11px; color: #64748b;">Coinsta পাঠানোর ইমেইল (Email):</div>
+<div style="font-size: 14px; font-weight: 800; word-break: break-all;" id="coinstaEmailText">osimali745@gmail.com</div>
+</div>
+<button style="background: #e2e8f0; border: none; padding: 6px 12px; border-radius: 6px; font-weight: 700; cursor: pointer;" onclick="copyCoinstaEmail()">📋 Copy</button>
+</div>
+
+<div class="form-row">
+<label>📸 Coinsta পাঠানোর স্ক্রিনশট দিন (বাধ্যতামূলক):</label>
+<div class="upload-box" onclick="document.getElementById('csPhotoInput').click()">
+<span class="upload-label" id="csPhotoText">📁 গ্যালারি থেকে স্ক্রিনশট সিলেক্ট করুন</span>
+<input type="file" id="csPhotoInput" accept="image/*" onchange="previewFileName('csPhotoInput', 'csPhotoText')">
+</div>
+</div>
+
+<button class="submit-btn" id="csSubmitBtn" onclick="sendCoinstaOrder()">✅ Coinsta অর্ডার নিশ্চিত করুন</button>
+</div>
+</div>
+
+<!-- ৮. 2FA AUTHENTICATOR মোডাল -->
+<div class="modal" id="tfaModal">
+<div class="modal-body" style="padding: 14px;">
+<div style="display: flex; justify-content: flex-end; padding: 0 4px 6px 0;">
+<span style="font-size: 22px; cursor: pointer; color: #64748b;" onclick="closeModal('tfaModal')">✕</span>
+</div>
+
+<div class="two-factor-app-wrapper">
+<div class="card">
+<h1 class="main-title">2FA Authentication Code</h1>
+
+<div class="input-group">
+<label class="input-label" for="secretKey">Enter 2FA Secret Key:</label>
+<div class="input-wrapper">
+<input type="text" id="secretKey" class="input-field" placeholder="Enter / Paste Secret Key here..." autocomplete="off" oninput="toggleInputActionBtns()">
+<div id="keyActionBtns" class="key-action-btns">
+<span class="key-icon-btn copy-btn-mini" onclick="copySecretKey(event)" title="Copy Key">📋</span>
+<span class="key-icon-btn clear-btn-mini" onclick="clearSecretKey(event)" title="Clear Key">✕</span>
+</div>
+</div>
+</div>
+
+<div class="btn-container">
+<div class="float-wrap-download">
+<button id="generateBtn" class="premium-btn btn-download" onclick="generateCode()">
+<svg viewBox="0 0 24 24">
+<path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+</svg>
+2FA Code
+</button>
+</div>
+</div>
+
+<div class="output-container" id="outputContainer">
+<p class="output-label">Your 2FA Code:</p>
+<div class="code-box" id="codeBox" onclick="copyToClipboard()">------</div>
+<p class="copy-hint" id="copyHint">Tap code to copy</p>
+
+<div class="cooldown-bar">
+<div class="cooldown-progress" id="cooldownProgress"></div>
+</div>
+
+<div class="timer-text-wrap">
+Code expires in <span id="timerText">30</span> seconds
+</div>
+</div>
+</div>
+</div>
+
+<div id="customAlert" class="custom-modal-overlay">
+<div class="custom-modal">
+<h3 class="modal-title">Security Alert</h3>
+<p id="customAlertMessage" class="modal-message"></p>
+<button onclick="closeCustomAlert()" class="modal-btn">OK</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ৯. ইউটিউব ভিডিও গ্যালারি পপ-আপ -->
+<div class="modal" id="ytVideoModal">
+<div class="modal-body">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+<h3 style="font-size: 16px; font-weight: 800; color: var(--yt-red); display: flex; align-items: center; gap: 6px;">
+<svg viewBox="0 0 24 24" width="24" height="24" style="vertical-align: middle;">
+<path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z"/>
+<polygon fill="#FFFFFF" points="9.545,15.568 15.818,12 9.545,8.432"/>
+</svg>
+Official YouTube Video
+</h3>
+<span style="font-size: 22px; cursor: pointer;" onclick="closeModal('ytVideoModal')">✕</span>
+</div>
+
+<div class="yt-thumb-box" onclick="openYouTubeVideo()">
+<img id="ytThumbImg" src="https://img.youtube.com/vi/AAnQWFf3PO0/hqdefault.jpg" class="yt-thumb" alt="Video Thumbnail">
+<div class="yt-play-overlay">▶</div>
+</div>
+
+<div style="font-size: 12px; color: #64748b; line-height: 1.5; margin-bottom: 14px;">
+💡 Tap on the video to play, or visit our official YouTube Channel:
+</div>
+
+<button class="submit-btn" style="background: var(--yt-red);" onclick="openYouTubeChannel()">
+Visit YouTube Channel
+</button>
+</div>
+</div>
+
+<!-- TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT -->
+<!-- [ভবিষ্যতে নতুন কোনো মোডাল বা ফর্ম যোগ করতে চাইলে ঠিক এখানে নিচে পেস্ট করবেন] -->
+<!-- TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT -->
+
+<!-- ১০. বটম নেভিগেশন বার -->
+<div class="bottom-nav">
+<div class="nav-link active">
+<span style="font-size: 20px;">🏠</span>
+<span>Home</span>
+</div>
+<div class="nav-link" onclick="openSupport()">
+<span style="font-size: 20px;">💬</span>
+<span>Support</span>
+</div>
+</div>
+
+<script>
+// ========================================================
+// ----------- আপনার দেওয়া আসল তথ্যগুলো সেট করা হলো -----------
+// ========================================================
+const ADSTERRA_DIRECT_LINK = "https://asiafilm.org/4/e506cb68e7bc27e296987be152a29ce0";
+const BINANCE_PAY_ID = "835868155";
+const COINSTA_EMAIL = "osimali745@gmail.com";
+const DOLLAR_RATE = 120;
+const SUPPORT_LINK = "https://t.me/Moin1239";
+const TELEGRAM_CHANNEL_LINK = "https://t.me/Moin_Raj13";
+
+const YOUTUBE_CHANNEL_LINK = "https://youtube.com/@moinraj7424?si=TJ2xDDLmlnwvKIGI";
+const YOUTUBE_VIDEO_URL = "https://youtu.be/AAnQWFf3PO0?si=ryxUg6ShqoYHkI-N";
+
+const BOT_TOKEN = "8657267350
+:" + "AAEO1Iu25SiCfjngNWk426JRvepmpciA03g
+";
+const ADMIN_ID = "8608936185";
+
+const COINSTA_REAL_ICON = &lt;svg viewBox="0 0 100 100" width="38" height="38"&gt; &lt;defs&gt; &lt;linearGradient id="coinstaGrad" x1="0%" y1="0%" x2="100%" y2="100%"&gt; &lt;stop offset="0%" stop-color="#833ab4"/&gt; &lt;stop offset="50%" stop-color="#fd1d1d"/&gt; &lt;stop offset="100%" stop-color="#fcb045"/&gt; &lt;/linearGradient&gt; &lt;linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%"&gt; &lt;stop offset="0%" stop-color="#ffe259"/&gt; &lt;stop offset="100%" stop-color="#ffa751"/&gt; &lt;/linearGradient&gt; &lt;/defs&gt; &lt;rect width="100" height="100" rx="22" fill="url(#coinstaGrad)"/&gt; &lt;circle cx="48" cy="48" r="32" fill="url(#goldGrad)" stroke="#fff" stroke-width="2"/&gt; &lt;circle cx="48" cy="48" r="26" fill="none" stroke="#d97706" stroke-width="2" opacity="0.6"/&gt; &lt;path d="M38 58 L48 48 L54 52 L62 38" fill="none" stroke="#7e22ce" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/&gt; &lt;polygon points="64,36 56,38 62,44" fill="#7e22ce"/&gt; &lt;rect x="46" y="52" width="46" height="32" rx="10" fill="#f43f5e" stroke="#fff" stroke-width="1.5"/&gt; &lt;circle cx="62" cy="65" r="4.5" fill="#fff"/&gt; &lt;path d="M54 77 c0-4.5 4-7 8-7 s8 2.5 8 7" fill="#fff"/&gt; &lt;path d="M78 64 v6 M75 67 h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/&gt; &lt;/svg&gt;;
+
+const MANUAL_PRO_REAL_ICON = &lt;svg viewBox="0 0 100 100" width="38" height="38"&gt; &lt;rect width="100" height="100" rx="28" fill="#1e88e5"/&gt; &lt;path d="M50 74 C26 56 20 42 20 32 A14 14 0 0 1 48 24 L50 27 L52 24 A14 14 0 0 1 80 32 C80 42 74 56 50 74 Z" fill="#ffffff"/&gt; &lt;/svg&gt;;
+
+const YT_SVG_ICON = &lt;svg viewBox="0 0 24 24" width="38" height="38"&gt; &lt;path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z"/&gt; &lt;polygon fill="#FFFFFF" points="9.545,15.568 15.818,12 9.545,8.432"/&gt; &lt;/svg&gt;;
+
+const TG_OFFICIAL_SVG_ICON = &lt;svg viewBox="0 0 240 240" width="38" height="38"&gt; &lt;circle cx="120" cy="120" r="120" fill="#24A1DE"/&gt; &lt;path d="M54 116.5l112.5-44.5c5.2-2.1 9.8 1.1 8.1 8.8l-19.1 90.1c-1.4 6.4-5.3 8-10.6 5l-29.3-21.6-14.1 13.6c-1.6 1.6-2.9 2.9-5.9 2.9l2.1-29.8 54.2-49c2.4-2.1-.5-3.3-3.7-1.2L81.2 133.4 52.3 124.3c-6.3-2-6.4-6.3 1.7-7.8z" fill="#FFF"/&gt; &lt;/svg&gt;;
+
+const TFA_SVG_ICON = &lt;svg viewBox="0 0 24 24" width="38" height="38"&gt; &lt;circle cx="12" cy="12" r="12" fill="#facc15"/&gt; &lt;path d="M12 5a3 3 0 00-3 3v2H8a1 1 0 00-1 1v7a1 1 0 001 1h8a1 1 0 001-1v-7a1 1 0 00-1-1h-1V8a3 3 0 00-3-3zm1 5h-2V8a1 1 0 012 0v2z" fill="#713f12"/&gt; &lt;/svg&gt;;
+
+const MSG_SUPPORT_ICON = &lt;svg viewBox="0 0 24 24" width="38" height="38"&gt; &lt;defs&gt; &lt;linearGradient id="msgGrad" x1="0%" y1="0%" x2="100%" y2="100%"&gt; &lt;stop offset="0%" stop-color="#00C6FF"/&gt; &lt;stop offset="100%" stop-color="#0072FF"/&gt; &lt;/linearGradient&gt; &lt;/defs&gt; &lt;circle cx="12" cy="12" r="12" fill="url(#msgGrad)"/&gt; &lt;path d="M6.5 11.5c0-3.3 2.46-6 5.5-6s5.5 2.7 5.5 6c0 3.3-2.46 6-5.5 6-.66 0-1.28-.13-1.85-.35L7.5 18l.77-2.1c-.98-.95-1.77-2.48-1.77-4.4z" fill="#FFFFFF"/&gt; &lt;path d="M9.5 11.8h5M9.5 9.5h3" stroke="#0072FF" stroke-width="1.8" stroke-linecap="round"/&gt; &lt;/svg&gt;;
+
+// সব সার্ভিস কার্ড (অপ্রয়োজনীয় চিকন লেখা সম্পূর্ণ মুছে পরিষ্কার করা হয়েছে)
+const ALL_SERVICES = [
+{
+id: "dollar",
+title: "Binance Dollar",
+icon: "💵",
+badgeText: "AVAILABLE",
+badgeClass: "badge-active",
+active: true
+},
+{
+id: "manual_pro",
+title: "ManualPro",
+icon: MANUAL_PRO_REAL_ICON,
+badgeText: "MIN 20K",
+badgeClass: "badge-pro",
+active: true
+},
+{
+id: "coinsta",
+title: "Coinsta",
+icon: COINSTA_REAL_ICON,
+badgeText: "MIN 20K",
+badgeClass: "badge-active",
+active: true
+},
+{
+id: "tfa_tool",
+title: "2FA Authenticator",
+icon: TFA_SVG_ICON,
+badgeText: "ACTIVE",
+badgeClass: "badge-2fa",
+active: true
+},
+{
+id: "support_card",
+title: "Support",
+icon: MSG_SUPPORT_ICON,
+badgeText: "ONLINE",
+badgeClass: "badge-sup",
+active: true
+},
+{
+id: "tg_channel",
+title: "Telegram Channel",
+icon: TG_OFFICIAL_SVG_ICON,
+badgeText: "JOIN",
+badgeClass: "badge-tg",
+active: true
+},
+{
+id: "yt_channel",
+title: "YouTube Channel",
+icon: YT_SVG_ICON,
+badgeText: "VISIT",
+badgeClass: "badge-yt",
+active: true
+},
+{
+id: "yt_videos",
+title: "YouTube Videos",
+icon: YT_SVG_ICON,
+badgeText: "WATCH",
+badgeClass: "badge-yt",
+active: true
+}
+// TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+// [ভবিষ্যতে নতুন কোনো সার্ভিস কার্ড যোগ করতে চাইলে ঠিক এখানে পেস্ট করবেন]
+// TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+];
+// ========================================================
+
+const tg = window.Telegram ? window.Telegram.WebApp : null;
+let currentUser = { first_name: "User", id: "0", username: "" };
+
+if (tg) {
+tg.expand();
+if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
+currentUser = tg.initDataUnsafe.user;
+document.getElementById('uName').innerText = currentUser.first_name || "User";
+document.getElementById('userPic').innerText = (currentUser.first_name || "U")[0].toUpperCase();
+}
+}
+
+function updateStatsUI() {
+const soldDollars = localStorage.getItem('user_sold_dollars_' + currentUser.id) || "0.00";
+const soldCoins = localStorage.getItem('user_sold_coins_' + currentUser.id) || "0";
+document.getElementById('soldDollarText').innerText = ``${soldDollars}; document.getElementById('soldCoinText').innerText =${parseInt(soldCoins).toLocaleString()} Coins;
+}
+updateStatsUI();
+
+document.getElementById('payIdText').innerText = BINANCE_PAY_ID;
+document.getElementById('coinstaEmailText').innerText = COINSTA_EMAIL;
+
+function openYouTubeChannel() {
+if (tg && tg.openLink) {
+tg.openLink(YOUTUBE_CHANNEL_LINK);
+} else {
+window.open(YOUTUBE_CHANNEL_LINK, '_blank');
+}
+}
+
+function openYouTubeVideo() {
+if (tg && tg.openLink) {
+tg.openLink(YOUTUBE_VIDEO_URL);
+} else {
+window.open(YOUTUBE_VIDEO_URL, '_blank');
+}
+}
+
+function openTelegramChannel() {
+if (tg && tg.openTelegramLink) {
+tg.openTelegramLink(TELEGRAM_CHANNEL_LINK);
+} else {
+window.open(TELEGRAM_CHANNEL_LINK, '_blank');
+}
+}
+
+function openSupport() {
+const url = "https://t.me/Moin1239";
+if (tg && tg.openTelegramLink) {
+tg.openTelegramLink(url);
+} else {
+window.open(url, '_blank');
+}
+}
+
+function openYouTubeVideosModal() {
+document.getElementById('ytVideoModal').style.display = 'flex';
+}
+
+function handleAdClick() {
+if (tg && tg.openLink) {
+tg.openLink(ADSTERRA_DIRECT_LINK);
+} else {
+window.open(ADSTERRA_DIRECT_LINK, '_blank');
+}
+}
+
+// কার্ড তৈরি (কোনো চিকন বিবরণ ছাড়া একদম পরিচ্ছন্ন)
+function renderServices(list) {
+const grid = document.getElementById('servicesGrid');
+grid.innerHTML = '';
+list.forEach(item => {
+const card = document.createElement('div');
+card.className = service-card${item.active ? '' : 'disabled'}`;
+card.onclick = () => onServiceClick(item);
+
+card.innerHTML = &lt;div class="badge ${item.badgeClass}">
+${item.badgeText} &lt;/div&gt; &lt;div class="card-icon"&gt;${item.icon}</div>
+<div class="card-title">${item.title}&lt;/div&gt;;
+grid.appendChild(card);
+});
+}
+renderServices(ALL_SERVICES);
+
+function filterServices() {
+const query = document.getElementById('searchInput').value.toLowerCase();
+const filtered = ALL_SERVICES.filter(s => s.title.toLowerCase().includes(query));
+renderServices(filtered);
+}
+
+function onServiceClick(item) {
+if (!item.active) {
+alert(⚠️ '${item.title}' will be available soon!`);
+return;
+}
+if (item.id === "dollar") {
+document.getElementById('dollarModal').style.display = 'flex';
+} else if (item.id === "manual_pro") {
+document.getElementById('manualProModal').style.display = 'flex';
+} else if (item.id === "coinsta") {
+document.getElementById('coinstaModal').style.display = 'flex';
+} else if (item.id === "tfa_tool") {
+document.getElementById('tfaModal').style.display = 'flex';
+toggleInputActionBtns();
+} else if (item.id === "support_card") {
+openSupport();
+} else if (item.id === "yt_channel") {
+openYouTubeChannel();
+} else if (item.id === "yt_videos") {
+openYouTubeVideosModal();
+} else if (item.id === "tg_channel") {
+openTelegramChannel();
+}
+// TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+// [নতুন কোনো টুলের ক্লিক ফাংশন এখানে নিচে যোগ করবেন]
+// TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+}
+
+function closeModal(id) {
+document.getElementById(id).style.display = 'none';
+if (id === 'tfaModal' && timerInterval) {
+clearInterval(timerInterval);
+}
+}
+
+function copyPayId() {
+navigator.clipboard.writeText(BINANCE_PAY_ID);
+alert("✅ Binance UID copied to clipboard!");
+}
+
+function copyCoinstaEmail() {
+navigator.clipboard.writeText(COINSTA_EMAIL);
+alert("✅ Coinsta Email copied!");
+}
+
+function calcDollarTaka() {
+const val = parseFloat(document.getElementById('dAmount').value) || 0;
+const total = val * DOLLAR_RATE;
+document.getElementById('dollarPayoutTxt').innerText = 💰 You will receive:${total.toFixed(2)} BDT (Rate: ${DOLLAR_RATE} Tk);
+}
+
+function previewFileName(inputId, textId) {
+const input = document.getElementById(inputId);
+if (input.files && input.files[0]) {
+document.getElementById(textId).innerText = ✅ Selected:${input.files[0].name.slice(0, 15)}...`;
+}
+}
+
+// ========================================================
+// --- ফেক স্ক্রিনশট ও কয়েন সংখ্যা OCR ভেরিফিকেশন ইঞ্জিন ---
+// ========================================================
+async function verifyScreenshotWithOCR(file, expectedAmount) {
+// ১. ছবি ভার্টিক্যাল (মোবাইল ফুলস্ক্রিন) কি না চেক
+const isPortrait = await new Promise((resolve) => {
+const img = new Image();
+img.onload = () => resolve(img.height >= img.width * 1.15);
+img.onerror = () => resolve(true);
+img.src = URL.createObjectURL(file);
+});
+
+if (!isPortrait) {
+return {
+valid: false,
+msg: "❌ Fake Image! দয়া করে ইন্টারনেট থেকে ডাউনলোড করা ছবি না দিয়ে অ্যাপের ফুল-স্ক্রিন আসল স্ক্রিনশট দিন।"
+};
+}
+
+// ২. Tesseract OCR দিয়ে ছবির ভেতরের সংখ্যা ও টেক্সট স্ক্যান
+try {
+const { data: { text } } = await Tesseract.recognize(file, 'eng');
+const scannedRaw = text.replace(/[\s,.-]/g, '').toLowerCase();
+const expectedClean = expectedAmount.toString().replace(/[\s,.-]/g, '');
+
+// ছবিতে কয়েন সংখ্যাটি আছে কি না চেক
+if (!scannedRaw.includes(expectedClean)) {
+return {
+valid: false,
+msg: ❌ Fake / Mismatched Screenshot!\nআপনার লেখা কয়েন সংখ্যা (${expectedAmount}) এবং স্ক্রিনশটে থাকা সংখ্যার মধ্যে কোনো মিল নেই। দয়া করে সঠিক স্ক্রিনশট দিন!`
+};
+}
+
+return { valid: true };
+} catch (err) {
+// নেটওয়ার্ক স্লো থাকলে যাতে রিয়েল 
