@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>M.R. Official Hub</title>
+    <title>MR Official Bot</title>
     <!-- Telegram WebApp SDK -->
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <!-- OTPAuth Library for 2FA Generation -->
@@ -13,10 +13,8 @@
     
     <style>
         :root {
-            --bg-body: #fdfaf6;
+            --bg-body: #fbf7f2;
             --primary-orange: #ff782d;
-            --orange-gradient: linear-gradient(135deg, #ff8c42, #ff6315);
-            --card-bg: #ffffff;
             --text-dark: #0f172a;
             --text-muted: #64748b;
             --yt-red: #ff0000;
@@ -36,6 +34,14 @@
             padding-bottom: 90px;
         }
 
+        /* দ্রুত রঙ বদলানোর অ্যানিমেশন (৬-৭ কালার) */
+        @keyframes rainbow-fast-border {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* ১. টপ প্রোফাইল ও স্ট্যাটাস বার */
         .top-bar {
             display: flex;
             align-items: center;
@@ -77,6 +83,7 @@
             font-weight: 600;
         }
 
+        /* ইউজারের সেল হিস্ট্রি কার্ড */
         .stats-container {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -85,7 +92,7 @@
         }
         .stat-card {
             background: #fff;
-            border-radius: 12px;
+            border-radius: 14px;
             padding: 10px 14px;
             border: 1px solid #ffedd5;
             box-shadow: 0 2px 8px rgba(255, 120, 45, 0.05);
@@ -105,17 +112,20 @@
             margin-top: 2px;
         }
 
+        /* ২. রেইনবো সার্চ বার */
         .search-container {
             padding: 10px 18px;
         }
         .search-box {
-            border-radius: 12px;
+            border-radius: 14px;
             padding: 2px;
-            background: linear-gradient(90deg, #38bdf8, #ec4899, #f59e0b, #10b981);
+            background: linear-gradient(90deg, #ff0055, #ff7700, #ffea00, #00e676, #00b0ff, #7c4dff, #ff0055);
+            background-size: 300% 300%;
+            animation: rainbow-fast-border 4s linear infinite;
         }
         .search-inner {
             background: #fff;
-            border-radius: 10px;
+            border-radius: 12px;
             display: flex;
             align-items: center;
             padding: 8px 12px;
@@ -129,19 +139,20 @@
             color: #334155;
         }
 
+        /* ৩. স্লিম প্রিমিয়াম অ্যাডস্ট্রা ব্যানার */
         .banner-container {
             padding: 6px 18px 10px 18px;
         }
         .ad-banner-compact {
-            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 45%, #db2777 100%);
-            border-radius: 10px;
+            background: linear-gradient(135deg, #ff007f 0%, #7928ca 40%, #0070f3 75%, #00dfd8 100%);
+            background-size: 250% 250%;
+            animation: rainbow-fast-border 3.5s ease infinite;
+            border-radius: 12px;
             padding: 12px 14px;
-            border: 1.5px solid #fbbf24;
-            box-shadow: 0 6px 20px rgba(124, 58, 237, 0.35);
+            border: 1.5px solid #ffd700;
+            box-shadow: 0 6px 20px rgba(121, 40, 202, 0.4);
             text-align: center;
             cursor: pointer;
-            position: relative;
-            overflow: hidden;
             transition: transform 0.15s ease;
         }
         .ad-banner-compact:active {
@@ -165,7 +176,7 @@
             font-weight: 900;
             color: #ffffff;
             letter-spacing: 0.4px;
-            text-shadow: 0 2px 6px rgba(0,0,0,0.3);
+            text-shadow: 0 2px 6px rgba(0,0,0,0.35);
             line-height: 1.2;
         }
         .banner-sub {
@@ -175,6 +186,7 @@
             margin-top: 3px;
         }
 
+        /* ৪. সার্ভিস লিস্ট (১:১ চারকোণা সাইজ + ফাস্ট রেইনবো বর্ডার) */
         .section-header {
             padding: 6px 18px 10px 18px;
             font-size: 14px;
@@ -188,39 +200,44 @@
             padding: 0 18px;
         }
         .service-card {
-            background: #fff;
-            border-radius: 14px;
-            padding: 20px 12px;
+            aspect-ratio: 1 / 1; /* ১:১ চারকোণা সমান সাইজ */
+            width: 100%;
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 12px;
             text-align: center;
-            border: 1px solid #f1f5f9;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.03);
             cursor: pointer;
             position: relative;
-            transition: transform 0.2s;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
+            transition: transform 0.15s ease;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.04);
+            
+            /* ৭টি রঙের দ্রুত চলমান প্রিমিয়াম বর্ডার */
+            border: 2px solid transparent;
+            background-image: linear-gradient(#ffffff, #ffffff), linear-gradient(135deg, #ff0055, #ff7700, #ffea00, #00e676, #00b0ff, #7c4dff, #ff007f);
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+            background-size: 300% 300%;
+            animation: rainbow-fast-border 3.5s linear infinite;
         }
         .service-card:active {
-            transform: scale(0.97);
-        }
-        .service-card.disabled {
-            background: #f8fafc;
-            opacity: 0.8;
+            transform: scale(0.96);
         }
         .card-icon {
-            font-size: 34px;
-            margin-bottom: 10px;
+            font-size: 38px;
+            margin-bottom: 8px;
             display: flex;
             align-items: center;
             justify-content: center;
-            height: 42px;
+            height: 48px;
         }
         .card-icon svg { display: block; }
         .card-title {
-            font-size: 14px;
-            font-weight: 800;
+            font-size: 13.5px;
+            font-weight: 900;
             color: #0f172a;
         }
         .badge {
@@ -228,7 +245,7 @@
             top: 8px;
             right: 8px;
             font-size: 8.5px;
-            font-weight: 800;
+            font-weight: 900;
             padding: 2px 6px;
             border-radius: 6px;
         }
@@ -239,6 +256,7 @@
         .badge-2fa { background: #fef08a; color: #854d0e; }
         .badge-pro { background: #e0f2fe; color: #0284c7; }
 
+        /* ৫. স্ক্রিনের সেন্টারে ফ্লোটিং পপ-আপ (Center Modal) */
         .modal {
             position: fixed;
             top: 0; left: 0; right: 0; bottom: 0;
@@ -254,7 +272,7 @@
             background: #fff;
             width: 100%;
             max-width: 380px;
-            border-radius: 18px;
+            border-radius: 20px;
             padding: 20px 16px;
             max-height: 85vh;
             overflow-y: auto;
@@ -267,9 +285,10 @@
         }
 
         .form-row { margin-bottom: 12px; }
-        .form-row label { font-size: 12px; font-weight: 700; display: block; margin-bottom: 5px; }
-        .form-row input, .form-row select { width: 100%; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 13px; outline: none; }
-        
+        .form-row label { font-size: 12px; font-weight: 700; display: block; margin-bottom: 5px; color: #334155; }
+        .form-row input, .form-row select { width: 100%; padding: 11px 12px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 13px; outline: none; }
+        .form-row input:focus { border-color: #ff007f; }
+
         .upload-box {
             border: 2px dashed var(--primary-orange);
             background: #fffaf5;
@@ -291,8 +310,24 @@
         }
 
         .pay-card { background: #fdfaf6; border: 1px dashed var(--primary-orange); padding: 10px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-        .submit-btn { width: 100%; background: #0f172a; color: #fff; padding: 13px; border: none; border-radius: 10px; font-size: 14px; font-weight: 800; cursor: pointer; transition: background 0.2s; }
-        .submit-btn:disabled { background: #94a3b8; cursor: not-allowed; }
+        
+        /* প্রিমিয়াম কালারফুল সাবমিট বাটন */
+        .submit-btn { 
+            width: 100%; 
+            background: linear-gradient(90deg, #ff0055, #ff7700, #ffea00, #00e676, #00b0ff, #7c4dff, #ff0055);
+            background-size: 300% 300%;
+            animation: rainbow-fast-border 4s linear infinite;
+            color: #fff; 
+            padding: 14px; 
+            border: none; 
+            border-radius: 12px; 
+            font-size: 14px; 
+            font-weight: 900; 
+            cursor: pointer; 
+            box-shadow: 0 4px 15px rgba(255, 0, 85, 0.3);
+            text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+        }
+        .submit-btn:disabled { background: #94a3b8; cursor: not-allowed; animation: none; }
 
         .yt-thumb-box {
             position: relative;
@@ -354,7 +389,7 @@
             background-size: 800% 100%;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            animation: rainbow-flow 12s linear infinite;
+            animation: rainbow-fast-border 5s linear infinite;
         }
         .two-factor-app-wrapper .input-group {
             margin-bottom: 16px;
@@ -436,7 +471,7 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            padding: 12px 20px;
+            padding: 13px 20px;
             font-size: 15px;
             font-weight: 800;
             color: #ffffff !important;
@@ -449,7 +484,7 @@
             width: 100%;
             background: linear-gradient(90deg, #ff3366, #ff7b00, #ffeb3b, #00e676, #00b0ff, #651fff, #f50057, #ff3366);
             background-size: 800% 100%;
-            animation: rainbow-flow 12s linear infinite;
+            animation: rainbow-fast-border 6s linear infinite;
         }
         .premium-btn svg { width: 20px; height: 20px; fill: #ffffff; }
 
@@ -483,7 +518,7 @@
             background-size: 800% 100%;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            animation: rainbow-flow 12s linear infinite, bounce-effect 3s ease-in-out infinite;
+            animation: rainbow-fast-border 5s linear infinite;
         }
         .two-factor-app-wrapper .copy-hint {
             font-size: 11.5px;
@@ -512,10 +547,6 @@
         }
         .two-factor-app-wrapper .timer-text-wrap span { color: #ff3366; }
 
-        @keyframes rainbow-flow {
-            0% { background-position: 0% 0%; }
-            100% { background-position: 800% 0%; }
-        }
         @keyframes bounce-effect {
             0%, 100% { transform: translateY(0px); }
             50% { transform: translateY(-5px); }
@@ -561,6 +592,7 @@
             cursor: pointer;
         }
 
+        /* ৬. বটম নেভিগেশন বার */
         .bottom-nav {
             position: fixed;
             bottom: 0; left: 0; right: 0;
@@ -634,7 +666,7 @@
         </div>
     </div>
 
-    <!-- ৪. সার্ভিস লিস্ট (গ্রিড) -->
+    <!-- ৪. সার্ভিস লিস্ট (১:১ চারকোণা স্কয়ার বাটন + ফাস্ট রেইনবো বর্ডার) -->
     <div class="section-header">⚡ Select a Service</div>
 
     <div class="services-grid" id="servicesGrid">
@@ -691,12 +723,18 @@
         </div>
     </div>
 
-    <!-- ৬. MANUAL PRO (মিনিমাম ২০k কয়েন সেল - অটো স্ক্রিনশট ভেরিফিকেশন সহ) -->
+    <!-- ৬. MANUAL PRO (আপনার চাহিদা অনুযায়ী ManualPro ইউজারনেম ইনপুট সহ) -->
     <div class="modal" id="manualProModal">
         <div class="modal-body">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
                 <h3 style="font-size: 16px; font-weight: 800;">💙 ManualPro Coin Sell</h3>
                 <span style="font-size: 22px; cursor: pointer;" onclick="closeModal('manualProModal')">✕</span>
+            </div>
+
+            <!-- নতুন যোগ করা হয়েছে: কাস্টমারের ManualPro ইউজারনেম -->
+            <div class="form-row">
+                <label>আপনার ManualPro ইউজারনেম (Username):</label>
+                <input type="text" id="mpUsername" placeholder="ManualPro Username লিখুন">
             </div>
 
             <div class="form-row">
@@ -737,7 +775,7 @@
         </div>
     </div>
 
-    <!-- ৭. Coinsta (মিনিমাম ২০k কয়েন সেল - অটো স্ক্রিনশট ভেরিফিকেশন সহ) -->
+    <!-- ৭. Coinsta (মিনিমাম ২০k কয়েন সেল - অটো OCR ভেরিফিকেশন সহ) -->
     <div class="modal" id="coinstaModal">
         <div class="modal-body">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
@@ -897,7 +935,7 @@
 
     <script>
         // ========================================================
-        // ----------- আপনার দেওয়া নতুন বটের তথ্য সেট করা হলো -----------
+        // ----------- আপনার দেওয়া আসল তথ্যগুলো সেট করা হলো -----------
         // ========================================================
         const ADSTERRA_DIRECT_LINK = "https://asiafilm.org/4/e506cb68e7bc27e296987be152a29ce0"; 
         const BINANCE_PAY_ID = "835868155";
@@ -909,12 +947,11 @@
         const YOUTUBE_CHANNEL_LINK = "https://youtube.com/@moinraj7424?si=TJ2xDDLmlnwvKIGI"; 
         const YOUTUBE_VIDEO_URL = "https://youtu.be/AAnQWFf3PO0?si=ryxUg6ShqoYHkI-N"; 
 
-        // নতুন টোকেন
         const BOT_TOKEN = "8657267350:" + "AAENH7feCa9rUQaSJtyCT9Xp8oluzLSdX7I";
         const ADMIN_ID = "8608936185";
 
         const COINSTA_REAL_ICON = `
-            <svg viewBox="0 0 100 100" width="38" height="38">
+            <svg viewBox="0 0 100 100" width="42" height="42">
                 <defs>
                     <linearGradient id="coinstaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                         <stop offset="0%" stop-color="#833ab4"/>
@@ -939,35 +976,35 @@
         `;
 
         const MANUAL_PRO_REAL_ICON = `
-            <svg viewBox="0 0 100 100" width="38" height="38">
+            <svg viewBox="0 0 100 100" width="42" height="42">
                 <rect width="100" height="100" rx="28" fill="#1e88e5"/>
                 <path d="M50 74 C26 56 20 42 20 32 A14 14 0 0 1 48 24 L50 27 L52 24 A14 14 0 0 1 80 32 C80 42 74 56 50 74 Z" fill="#ffffff"/>
             </svg>
         `;
 
         const YT_SVG_ICON = `
-            <svg viewBox="0 0 24 24" width="38" height="38">
+            <svg viewBox="0 0 24 24" width="40" height="40">
                 <path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z"/>
                 <polygon fill="#FFFFFF" points="9.545,15.568 15.818,12 9.545,8.432"/>
             </svg>
         `;
 
         const TG_OFFICIAL_SVG_ICON = `
-            <svg viewBox="0 0 240 240" width="38" height="38">
+            <svg viewBox="0 0 240 240" width="40" height="40">
                 <circle cx="120" cy="120" r="120" fill="#24A1DE"/>
                 <path d="M54 116.5l112.5-44.5c5.2-2.1 9.8 1.1 8.1 8.8l-19.1 90.1c-1.4 6.4-5.3 8-10.6 5l-29.3-21.6-14.1 13.6c-1.6 1.6-2.9 2.9-5.9 2.9l2.1-29.8 54.2-49c2.4-2.1-.5-3.3-3.7-1.2L81.2 133.4 52.3 124.3c-6.3-2-6.4-6.3 1.7-7.8z" fill="#FFF"/>
             </svg>
         `;
 
         const TFA_SVG_ICON = `
-            <svg viewBox="0 0 24 24" width="38" height="38">
+            <svg viewBox="0 0 24 24" width="40" height="40">
                 <circle cx="12" cy="12" r="12" fill="#facc15"/>
                 <path d="M12 5a3 3 0 00-3 3v2H8a1 1 0 00-1 1v7a1 1 0 001 1h8a1 1 0 001-1v-7a1 1 0 00-1-1h-1V8a3 3 0 00-3-3zm1 5h-2V8a1 1 0 012 0v2z" fill="#713f12"/>
             </svg>
         `;
 
         const MSG_SUPPORT_ICON = `
-            <svg viewBox="0 0 24 24" width="38" height="38">
+            <svg viewBox="0 0 24 24" width="40" height="40">
                 <defs>
                     <linearGradient id="msgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                         <stop offset="0%" stop-color="#00C6FF"/>
@@ -980,7 +1017,7 @@
             </svg>
         `;
 
-        // ৮টি কার্ড লিস্ট
+        // ৮টি চারকোণা সার্ভিস কার্ড (১:১ স্কয়ার সাইজ)
         const ALL_SERVICES = [
             { 
                 id: "dollar", 
@@ -1205,7 +1242,7 @@
         }
 
         // ========================================================
-        // --- ফেক স্ক্রিনশট ও কয়েন সংখ্যা OCR ভেরিফিকেশন ইঞ্জিন ---
+        // --- OCR ইমেজ স্ক্যানার (ফেক স্ক্রিনশট ব্লক করার জন্য) ---
         // ========================================================
         async function verifyScreenshotWithOCR(file, expectedAmount) {
             const isPortrait = await new Promise((resolve) => {
@@ -1499,14 +1536,19 @@
             });
         }
 
-        // MANUAL PRO অর্ডার সাবমিট (মিনিমাম ২০,০০০ কয়েন + হিস্ট্রি OCR ভেরিফিকেশন)
+        // MANUAL PRO অর্ডার সাবমিট (কাস্টমারের ManualPro ইউজারনেম সহ)
         async function sendManualProOrder() {
+            const mpUser = document.getElementById('mpUsername').value.trim();
             const amount = document.getElementById('mpAmount').value;
             const speed = document.getElementById('mpSpeed').value;
             const method = document.getElementById('mpMethod').value;
             const phone = document.getElementById('mpPhone').value;
             const photoInput = document.getElementById('mpPhotoInput');
 
+            if (!mpUser) {
+                alert("⚠️ অনুগ্রহ করে আপনার ManualPro ইউজারনেম লিখুন!");
+                return;
+            }
             if (!amount || parseInt(amount) < 20000) { 
                 alert("⚠️ ManualPro-তে সর্বনিম্ন ২০,০০০ (20k) কয়েন লিখতে হবে।"); 
                 return; 
@@ -1537,7 +1579,8 @@
             const captionMsg = `🔔 **নতুন ManualPro কয়েন বিক্রির অর্ডার (M.R. Official)!**\n\n` +
                                `👤 কাস্টমার: ${currentUser.first_name} (@${currentUser.username || 'নেই'})\n` +
                                `🆔 Telegram ID: \`${currentUser.id}\`\n` +
-                               `🪙 কয়েন পরিমাণ: ${amount} Coins (ManualPro)\n` +
+                               `💙 ManualPro User: \`${mpUser}\`\n` +
+                               `🪙 কয়েন পরিমাণ: ${amount} Coins\n` +
                                `⚡ ধরন: ${speed}\n` +
                                `💳 মেথড: ${method}\n` +
                                `📞 পেমেন্ট নম্বর: \`${phone}\`\n` +
@@ -1559,7 +1602,7 @@
                     cur += parseInt(amount);
                     localStorage.setItem('user_sold_coins_' + currentUser.id, cur);
                     updateStatsUI();
-                    alert("✅ আপনার আসল History স্ক্রিনশট ও কয়েন যাচাই সফল হয়েছে! অর্ডার সাবমিট হয়েছে।");
+                    alert("✅ আপনার ManualPro অর্ডার ও আসল স্ক্রিনশট সফলভাবে জমা হয়েছে!");
                     closeModal('manualProModal');
                 } else {
                     alert("❌ Submission error, please try again.");
@@ -1573,7 +1616,7 @@
             });
         }
 
-        // Coinsta Coin অর্ডার সাবমিট (মিনিমাম ২০,০০০ কয়েন + OCR ভেরিফিকেশন)
+        // Coinsta Coin অর্ডার সাবমিট
         async function sendCoinstaOrder() {
             const amount = document.getElementById('csAmount').value;
             const speed = document.getElementById('csSpeed').value;
@@ -1648,4 +1691,4 @@
         }
     </script>
 </body>
-  </html>
+</html>
