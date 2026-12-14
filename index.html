@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>MR Official Bot</title>
+    <title>M.R. Official Hub</title>
     <!-- Telegram WebApp SDK -->
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <!-- OTPAuth Library for 2FA Generation -->
@@ -13,7 +13,7 @@
     
     <style>
         :root {
-            --bg-body: #fbf7f2;
+            --bg-body: #f8fafc;
             --primary-orange: #ff782d;
             --text-dark: #0f172a;
             --text-muted: #64748b;
@@ -46,9 +46,9 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 14px 18px;
+            padding: 12px 18px;
             background: #fff;
-            border-bottom: 1px solid #f1f5f9;
+            border-bottom: 1px solid #e2e8f0;
         }
         .user-section {
             display: flex;
@@ -56,15 +56,15 @@
             gap: 10px;
         }
         .avatar-img {
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            border: 2px solid #ffd8bf;
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
+            border: 1.5px solid #ffd8bf;
             background: #fed7aa;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 20px;
+            font-size: 19px;
             font-weight: 800;
             color: var(--primary-orange);
         }
@@ -92,10 +92,10 @@
         }
         .stat-card {
             background: #fff;
-            border-radius: 14px;
+            border-radius: 8px;
             padding: 10px 14px;
-            border: 1px solid #ffedd5;
-            box-shadow: 0 2px 8px rgba(255, 120, 45, 0.05);
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
         }
         .stat-label {
             font-size: 11px;
@@ -112,12 +112,12 @@
             margin-top: 2px;
         }
 
-        /* ২. রেইনবো সার্চ বার */
+        /* ২. সার্চ বার */
         .search-container {
             padding: 10px 18px;
         }
         .search-box {
-            border-radius: 14px;
+            border-radius: 8px;
             padding: 2px;
             background: linear-gradient(90deg, #ff0055, #ff7700, #ffea00, #00e676, #00b0ff, #7c4dff, #ff0055);
             background-size: 300% 300%;
@@ -125,7 +125,7 @@
         }
         .search-inner {
             background: #fff;
-            border-radius: 12px;
+            border-radius: 6px;
             display: flex;
             align-items: center;
             padding: 8px 12px;
@@ -139,7 +139,7 @@
             color: #334155;
         }
 
-        /* ৩. স্লিম প্রিমিয়াম অ্যাডস্ট্রা ব্যানার */
+        /* ৩. স্লিম প্রিমিয়াম ব্যানার */
         .banner-container {
             padding: 6px 18px 10px 18px;
         }
@@ -147,7 +147,7 @@
             background: linear-gradient(135deg, #ff007f 0%, #7928ca 40%, #0070f3 75%, #00dfd8 100%);
             background-size: 250% 250%;
             animation: rainbow-fast-border 3.5s ease infinite;
-            border-radius: 12px;
+            border-radius: 8px;
             padding: 12px 14px;
             border: 1.5px solid #ffd700;
             box-shadow: 0 6px 20px rgba(121, 40, 202, 0.4);
@@ -166,18 +166,18 @@
             color: #b91c1c;
             font-size: 9.5px;
             font-weight: 900;
-            padding: 2px 9px;
-            border-radius: 6px;
+            padding: 2px 8px;
+            border-radius: 4px;
             margin-bottom: 5px;
             letter-spacing: 0.5px;
         }
         .banner-title {
-            font-size: 18px;
+            font-size: 17px;
             font-weight: 900;
             color: #ffffff;
             letter-spacing: 0.4px;
-            text-shadow: 0 2px 6px rgba(0,0,0,0.35);
             line-height: 1.2;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.3);
         }
         .banner-sub {
             font-size: 11px;
@@ -186,25 +186,26 @@
             margin-top: 3px;
         }
 
-        /* ৪. সার্ভিস লিস্ট (১:১ চারকোণা সাইজ + ফাস্ট রেইনবো বর্ডার) */
+        /* ৪. সার্ভিস লিস্ট (১:১ চারকোণা বাটন + বড় লোগো + ফাস্ট কালারিং বর্ডার) */
         .section-header {
-            padding: 6px 18px 10px 18px;
-            font-size: 14px;
+            padding: 8px 24px 8px 24px;
+            font-size: 13px;
             font-weight: 800;
-            color: #334155;
+            color: #475569;
+            letter-spacing: 0.5px;
         }
         .services-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-            padding: 0 18px;
+            gap: 14px;
+            padding: 0 20px;
         }
         .service-card {
-            aspect-ratio: 1 / 1; /* ১:১ চারকোণা সমান সাইজ */
             width: 100%;
+            aspect-ratio: 1 / 1; /* নিখুঁত চারকোণা ১:১ সাইজ */
             background: #ffffff;
-            border-radius: 18px;
-            padding: 12px;
+            border-radius: 10px; /* সোজা ও শার্প চারকোণা */
+            padding: 12px 8px;
             text-align: center;
             cursor: pointer;
             position: relative;
@@ -213,9 +214,9 @@
             align-items: center;
             justify-content: center;
             transition: transform 0.15s ease;
-            box-shadow: 0 6px 16px rgba(0,0,0,0.04);
-            
-            /* ৭টি রঙের দ্রুত চলমান প্রিমিয়াম বর্ডার */
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+
+            /* ৬-৭ রঙের দ্রুত পরিবর্তনশীল প্রিমিয়াম বর্ডার */
             border: 2px solid transparent;
             background-image: linear-gradient(#ffffff, #ffffff), linear-gradient(135deg, #ff0055, #ff7700, #ffea00, #00e676, #00b0ff, #7c4dff, #ff007f);
             background-origin: border-box;
@@ -226,28 +227,40 @@
         .service-card:active {
             transform: scale(0.96);
         }
+
+        /* অনেক বড় লোগো কনটেইনার (বক্সের ভেতর সুন্দরভাবে মানাবে) */
         .card-icon {
-            font-size: 38px;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
             display: flex;
             align-items: center;
             justify-content: center;
-            height: 48px;
+            height: 62px; /* অনেক বড় সাইজ */
+            width: 62px;
         }
-        .card-icon svg { display: block; }
+        .card-icon svg { 
+            display: block; 
+            width: 60px; /* লোগোর আসল বড় সাইজ */
+            height: 60px; 
+        }
+
         .card-title {
             font-size: 13.5px;
             font-weight: 900;
             color: #0f172a;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            width: 100%;
+            margin-top: 2px;
         }
         .badge {
             position: absolute;
-            top: 8px;
-            right: 8px;
-            font-size: 8.5px;
+            top: 7px;
+            right: 7px;
+            font-size: 8px;
             font-weight: 900;
             padding: 2px 6px;
-            border-radius: 6px;
+            border-radius: 4px;
         }
         .badge-active { background: #dcfce7; color: #15803d; }
         .badge-yt { background: #ffe4e6; color: #e11d48; }
@@ -256,7 +269,7 @@
         .badge-2fa { background: #fef08a; color: #854d0e; }
         .badge-pro { background: #e0f2fe; color: #0284c7; }
 
-        /* ৫. স্ক্রিনের সেন্টারে ফ্লোটিং পপ-আপ (Center Modal) */
+        /* ৫. স্ক্রিনের সেন্টারে ফ্লোটিং পপ-আপ */
         .modal {
             position: fixed;
             top: 0; left: 0; right: 0; bottom: 0;
@@ -272,28 +285,29 @@
             background: #fff;
             width: 100%;
             max-width: 380px;
-            border-radius: 20px;
+            border-radius: 12px;
             padding: 20px 16px;
             max-height: 85vh;
             overflow-y: auto;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
-            animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+            animation: popIn 0.2s ease-out;
+            border: 1px solid #cbd5e1;
         }
         @keyframes popIn {
-            from { transform: scale(0.92); opacity: 0; }
+            from { transform: scale(0.95); opacity: 0; }
             to { transform: scale(1); opacity: 1; }
         }
 
         .form-row { margin-bottom: 12px; }
         .form-row label { font-size: 12px; font-weight: 700; display: block; margin-bottom: 5px; color: #334155; }
-        .form-row input, .form-row select { width: 100%; padding: 11px 12px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 13px; outline: none; }
+        .form-row input, .form-row select { width: 100%; padding: 11px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 13px; outline: none; }
         .form-row input:focus { border-color: #ff007f; }
 
         .upload-box {
-            border: 2px dashed var(--primary-orange);
+            border: 1.5px dashed var(--primary-orange);
             background: #fffaf5;
             padding: 12px;
-            border-radius: 10px;
+            border-radius: 8px;
             text-align: center;
             cursor: pointer;
         }
@@ -309,22 +323,22 @@
             gap: 6px;
         }
 
-        .pay-card { background: #fdfaf6; border: 1px dashed var(--primary-orange); padding: 10px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .pay-card { background: #f8fafc; border: 1px dashed #94a3b8; padding: 10px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
         
-        /* প্রিমিয়াম কালারফুল সাবমিট বাটন */
+        /* ৬-৭ রঙের উজ্জ্বল ফাস্ট রেইনবো সাবমিট বাটন (কালো বাটন বাদ!) */
         .submit-btn { 
             width: 100%; 
             background: linear-gradient(90deg, #ff0055, #ff7700, #ffea00, #00e676, #00b0ff, #7c4dff, #ff0055);
             background-size: 300% 300%;
-            animation: rainbow-fast-border 4s linear infinite;
-            color: #fff; 
+            animation: rainbow-fast-border 3.5s linear infinite;
+            color: #ffffff; 
             padding: 14px; 
             border: none; 
-            border-radius: 12px; 
-            font-size: 14px; 
+            border-radius: 8px;
+            font-size: 15px; 
             font-weight: 900; 
             cursor: pointer; 
-            box-shadow: 0 4px 15px rgba(255, 0, 85, 0.3);
+            box-shadow: 0 4px 15px rgba(255, 0, 85, 0.35);
             text-shadow: 0 1px 3px rgba(0,0,0,0.3);
         }
         .submit-btn:disabled { background: #94a3b8; cursor: not-allowed; animation: none; }
@@ -333,7 +347,7 @@
             position: relative;
             width: 100%;
             height: 180px;
-            border-radius: 12px;
+            border-radius: 8px;
             overflow: hidden;
             margin-bottom: 14px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.15);
@@ -345,7 +359,7 @@
             position: absolute;
             top: 50%; left: 50%;
             transform: translate(-50%, -50%);
-            width: 55px; height: 38px;
+            width: 54px; height: 38px;
             background: #ff0000;
             border-radius: 8px;
             display: flex;
@@ -353,7 +367,6 @@
             justify-content: center;
             color: #fff;
             font-size: 18px;
-            box-shadow: 0 4px 15px rgba(255,0,0,0.5);
         }
 
         /* 2FA স্টাইল */
@@ -368,9 +381,8 @@
         .two-factor-app-wrapper .card {
             background: #ffffff;
             border: 1px solid #e2e8f0;
-            padding: 18px 14px;
-            border-radius: 14px;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+            padding: 16px 12px;
+            border-radius: 8px;
             width: 100%;
             box-sizing: border-box;
         }
@@ -381,7 +393,6 @@
             margin-bottom: 16px;
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            line-height: 1.3;
             text-align: center !important;
             display: block !important;
             width: 100% !important;
@@ -389,17 +400,17 @@
             background-size: 800% 100%;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            animation: rainbow-fast-border 5s linear infinite;
+            animation: rainbow-fast-border 4s linear infinite;
         }
         .two-factor-app-wrapper .input-group {
-            margin-bottom: 16px;
+            margin-bottom: 14px;
             text-align: left;
         }
         .two-factor-app-wrapper .input-label {
             display: block;
-            font-size: 12.5px;
+            font-size: 12px;
             color: #4a5568;
-            margin-bottom: 7px;
+            margin-bottom: 6px;
             font-weight: 700;
         }
         .two-factor-app-wrapper .input-wrapper {
@@ -410,15 +421,14 @@
         }
         .two-factor-app-wrapper .input-field {
             width: 100%;
-            padding: 12px 75px 12px 12px;
+            padding: 11px 75px 11px 12px;
             background: #f8fafc;
             border: 1.5px solid #cbd5e1;
-            border-radius: 10px;
+            border-radius: 8px;
             color: #1a202c;
-            font-size: 13.5px;
+            font-size: 13px;
             outline: none;
             box-sizing: border-box;
-            transition: all 0.3s ease;
             font-weight: 700;
         }
         .two-factor-app-wrapper .input-field:focus {
@@ -429,12 +439,12 @@
 
         .key-action-btns {
             position: absolute;
-            right: 8px;
+            right: 6px;
             top: 50%;
             transform: translateY(-50%);
             display: none;
             align-items: center;
-            gap: 5px;
+            gap: 4px;
             z-index: 5;
         }
         .key-icon-btn {
@@ -444,9 +454,8 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 13px;
+            font-size: 12px;
             cursor: pointer;
-            transition: transform 0.1s;
             user-select: none;
         }
         .copy-btn-mini { background: #e0f2fe; color: #0284c7; }
@@ -456,15 +465,8 @@
 
         .btn-container {
             display: flex;
-            flex-wrap: wrap;
-            gap: 14px;
             justify-content: center;
-            margin: 18px 0 10px 0;
-        }
-        .float-wrap-download {
-            animation: bounce-effect 3s ease-in-out infinite;
-            animation-delay: 1.5s;
-            width: 100%;
+            margin: 14px 0 8px 0;
         }
         .premium-btn {
             display: flex;
@@ -473,32 +475,30 @@
             gap: 8px;
             padding: 13px 20px;
             font-size: 15px;
-            font-weight: 800;
+            font-weight: 900;
             color: #ffffff !important;
-            text-decoration: none !important;
             border: none !important;
-            outline: none !important;
-            border-radius: 25px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(255, 0, 85, 0.35);
             cursor: pointer;
             width: 100%;
-            background: linear-gradient(90deg, #ff3366, #ff7b00, #ffeb3b, #00e676, #00b0ff, #651fff, #f50057, #ff3366);
-            background-size: 800% 100%;
-            animation: rainbow-fast-border 6s linear infinite;
+            background: linear-gradient(90deg, #ff0055, #ff7700, #ffea00, #00e676, #00b0ff, #7c4dff, #ff0055);
+            background-size: 300% 300%;
+            animation: rainbow-fast-border 3.5s linear infinite;
         }
-        .premium-btn svg { width: 20px; height: 20px; fill: #ffffff; }
+        .premium-btn svg { width: 18px; height: 18px; fill: #ffffff; }
 
         .two-factor-app-wrapper .output-container {
             display: none;
-            margin-top: 18px;
+            margin-top: 14px;
             background: #f8fafc;
-            padding: 16px 12px;
-            border-radius: 12px;
-            border: 2px dashed #cbd5e1;
+            padding: 14px 10px;
+            border-radius: 8px;
+            border: 1.5px dashed #cbd5e1;
             text-align: center;
         }
         .two-factor-app-wrapper .output-label {
-            margin-bottom: 5px;
+            margin-bottom: 4px;
             color: #64748b;
             font-size: 12px;
             font-weight: 700;
@@ -507,30 +507,29 @@
             font-size: 32px;
             font-weight: 900;
             letter-spacing: 4px;
-            padding: 8px 14px;
+            padding: 6px 12px;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            margin: 4px 0;
-            line-height: 1;
             background: linear-gradient(90deg, #ff3366, #ff7b00, #ffeb3b, #00e676, #00b0ff, #651fff, #f50057, #ff3366);
             background-size: 800% 100%;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            animation: rainbow-fast-border 5s linear infinite;
+            animation: rainbow-fast-border 4s linear infinite;
+            font-family: monospace;
         }
         .two-factor-app-wrapper .copy-hint {
-            font-size: 11.5px;
+            font-size: 11px;
             color: #64748b;
             font-weight: 600;
         }
         .two-factor-app-wrapper .cooldown-bar {
             width: 100%;
-            height: 5px;
+            height: 4px;
             background: #e2e8f0;
-            border-radius: 3px;
-            margin-top: 12px;
+            border-radius: 2px;
+            margin-top: 10px;
             overflow: hidden;
         }
         .two-factor-app-wrapper .cooldown-progress {
@@ -540,55 +539,41 @@
             transition: width 1s linear;
         }
         .two-factor-app-wrapper .timer-text-wrap {
-            font-size: 11.5px;
+            font-size: 11px;
             color: #64748b;
-            margin-top: 7px;
+            margin-top: 6px;
             font-weight: 700;
         }
-        .two-factor-app-wrapper .timer-text-wrap span { color: #ff3366; }
-
-        @keyframes bounce-effect {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-5px); }
-        }
+        .two-factor-app-wrapper .timer-text-wrap span { color: #ef4444; }
 
         .custom-modal-overlay {
             display: none;
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
             background: rgba(0, 0, 0, 0.5);
-            backdrop-filter: blur(4px);
             z-index: 10000;
             justify-content: center;
             align-items: center;
         }
         .custom-modal {
             background: #ffffff;
-            border-radius: 14px;
-            padding: 22px 18px;
+            border-radius: 8px;
+            padding: 20px 16px;
             width: calc(100% - 40px);
             max-width: 320px;
             text-align: center;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
             border: 1px solid #cbd5e1;
         }
-        .custom-modal h3 {
-            font-size: 17px;
-            font-weight: 800;
-            margin-bottom: 8px;
-            background: linear-gradient(90deg, #ff3366, #ff7b00);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .custom-modal p { font-size: 13px; color: #475569; margin-bottom: 16px; line-height: 1.4; }
+        .custom-modal h3 { font-size: 16px; font-weight: 800; margin-bottom: 8px; color: #ef4444; }
+        .custom-modal p { font-size: 12.5px; color: #475569; margin-bottom: 14px; }
         .custom-modal button {
-            background: linear-gradient(90deg, #ff3366, #ff7b00);
+            background: #ff0055;
             color: #fff;
             border: none;
             padding: 8px 24px;
-            border-radius: 20px;
+            border-radius: 6px;
             font-weight: bold;
-            font-size: 13px;
+            font-size: 12px;
             cursor: pointer;
         }
 
@@ -596,19 +581,19 @@
         .bottom-nav {
             position: fixed;
             bottom: 0; left: 0; right: 0;
-            height: 62px;
+            height: 60px;
             background: #fff;
             display: flex;
             justify-content: space-around;
             align-items: center;
-            border-top: 1px solid #f1f5f9;
+            border-top: 1px solid #e2e8f0;
             z-index: 100;
         }
         .nav-link {
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 4px;
+            gap: 3px;
             font-size: 11px;
             font-weight: 700;
             color: #94a3b8;
@@ -630,7 +615,7 @@
                 <div class="user-status">● M.R. Official Verified</div>
             </div>
         </div>
-        <div style="font-size: 12px; background: #ffedd5; color: var(--primary-orange); padding: 5px 12px; border-radius: 8px; font-weight: 800; cursor: pointer;" onclick="openSupport()">
+        <div style="font-size: 11px; background: #ffedd5; color: var(--primary-orange); padding: 5px 10px; border-radius: 6px; font-weight: 800; cursor: pointer;" onclick="openSupport()">
             💬 Support
         </div>
     </div>
@@ -647,7 +632,7 @@
         </div>
     </div>
 
-    <!-- ২. রেইনবো সার্চ বার -->
+    <!-- ২. সার্চ বার -->
     <div class="search-container">
         <div class="search-box">
             <div class="search-inner">
@@ -657,7 +642,7 @@
         </div>
     </div>
 
-    <!-- ৩. স্লিম প্রিমিয়াম অ্যাডস্ট্রা ব্যানার -->
+    <!-- ৩. স্লিম প্রিমিয়াম ব্যানার -->
     <div class="banner-container">
         <div class="ad-banner-compact" onclick="handleAdClick()">
             <div class="banner-badge">🎁 SPECIAL REWARD • 100% FREE</div>
@@ -666,8 +651,8 @@
         </div>
     </div>
 
-    <!-- ৪. সার্ভিস লিস্ট (১:১ চারকোণা স্কয়ার বাটন + ফাস্ট রেইনবো বর্ডার) -->
-    <div class="section-header">⚡ Select a Service</div>
+    <!-- ৪. সার্ভিস লিস্ট (বড় লোগো ও ফাস্ট কালারিং বর্ডার) -->
+    <div class="section-header">⚡ SELECT A SERVICE</div>
 
     <div class="services-grid" id="servicesGrid">
         <!-- জাভাস্ক্রিপ্ট কার্ডগুলো অটোমেটিক বসাবে -->
@@ -677,8 +662,8 @@
     <div class="modal" id="dollarModal">
         <div class="modal-body">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-                <h3 style="font-size: 16px; font-weight: 800;">💵 Binance Dollar (USDT) Sell</h3>
-                <span style="font-size: 22px; cursor: pointer;" onclick="closeModal('dollarModal')">✕</span>
+                <h3 style="font-size: 15px; font-weight: 800;">💵 Binance Dollar (USDT) Sell</h3>
+                <span style="font-size: 20px; cursor: pointer; color: #64748b;" onclick="closeModal('dollarModal')">✕</span>
             </div>
 
             <div class="form-row">
@@ -702,9 +687,9 @@
             <div class="pay-card">
                 <div>
                     <div style="font-size: 11px; color: #64748b;">আমাদের Binance UID:</div>
-                    <div style="font-size: 15px; font-weight: 800;" id="payIdText">835868155</div>
+                    <div style="font-size: 14px; font-weight: 800;" id="payIdText">835868155</div>
                 </div>
-                <button style="background: #e2e8f0; border: none; padding: 6px 12px; border-radius: 6px; font-weight: 700; cursor: pointer;" onclick="copyPayId()">📋 Copy</button>
+                <button style="background: #e2e8f0; border: none; padding: 5px 10px; border-radius: 6px; font-weight: 700; cursor: pointer;" onclick="copyPayId()">📋 Copy</button>
             </div>
 
             <div class="form-row">
@@ -715,7 +700,7 @@
                 </div>
             </div>
 
-            <div id="dollarPayoutTxt" style="background: #ecfdf5; padding: 10px; border-radius: 8px; font-size: 13px; color: #047857; font-weight: 700; margin-bottom: 14px;">
+            <div id="dollarPayoutTxt" style="background: #ecfdf5; padding: 9px; border-radius: 6px; font-size: 12.5px; color: #047857; font-weight: 700; margin-bottom: 14px;">
                 💰 আপনি পাবেন: ০.০০ টাকা (রেট: ১২০ টাকা)
             </div>
 
@@ -723,15 +708,14 @@
         </div>
     </div>
 
-    <!-- ৬. MANUAL PRO (আপনার চাহিদা অনুযায়ী ManualPro ইউজারনেম ইনপুট সহ) -->
+    <!-- ৬. MANUAL PRO ফর্ম -->
     <div class="modal" id="manualProModal">
         <div class="modal-body">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-                <h3 style="font-size: 16px; font-weight: 800;">💙 ManualPro Coin Sell</h3>
-                <span style="font-size: 22px; cursor: pointer;" onclick="closeModal('manualProModal')">✕</span>
+                <h3 style="font-size: 15px; font-weight: 800;">💙 ManualPro Coin Sell</h3>
+                <span style="font-size: 20px; cursor: pointer; color: #64748b;" onclick="closeModal('manualProModal')">✕</span>
             </div>
 
-            <!-- নতুন যোগ করা হয়েছে: কাস্টমারের ManualPro ইউজারনেম -->
             <div class="form-row">
                 <label>আপনার ManualPro ইউজারনেম (Username):</label>
                 <input type="text" id="mpUsername" placeholder="ManualPro Username লিখুন">
@@ -775,12 +759,12 @@
         </div>
     </div>
 
-    <!-- ৭. Coinsta (মিনিমাম ২০k কয়েন সেল - অটো OCR ভেরিফিকেশন সহ) -->
+    <!-- ৭. Coinsta ফর্ম -->
     <div class="modal" id="coinstaModal">
         <div class="modal-body">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-                <h3 style="font-size: 16px; font-weight: 800;">⭐ Coinsta Coin Sell</h3>
-                <span style="font-size: 22px; cursor: pointer;" onclick="closeModal('coinstaModal')">✕</span>
+                <h3 style="font-size: 15px; font-weight: 800;">⭐ Coinsta Coin Sell</h3>
+                <span style="font-size: 20px; cursor: pointer; color: #64748b;" onclick="closeModal('coinstaModal')">✕</span>
             </div>
 
             <div class="form-row">
@@ -812,9 +796,9 @@
             <div class="pay-card">
                 <div>
                     <div style="font-size: 11px; color: #64748b;">Coinsta পাঠানোর ইমেইল (Email):</div>
-                    <div style="font-size: 14px; font-weight: 800; word-break: break-all;" id="coinstaEmailText">osimali745@gmail.com</div>
+                    <div style="font-size: 13px; font-weight: 800; word-break: break-all;" id="coinstaEmailText">osimali745@gmail.com</div>
                 </div>
-                <button style="background: #e2e8f0; border: none; padding: 6px 12px; border-radius: 6px; font-weight: 700; cursor: pointer;" onclick="copyCoinstaEmail()">📋 Copy</button>
+                <button style="background: #e2e8f0; border: none; padding: 5px 10px; border-radius: 6px; font-weight: 700; cursor: pointer;" onclick="copyCoinstaEmail()">📋 Copy</button>
             </div>
 
             <div class="form-row">
@@ -833,7 +817,7 @@
     <div class="modal" id="tfaModal">
         <div class="modal-body" style="padding: 14px;">
             <div style="display: flex; justify-content: flex-end; padding: 0 4px 6px 0;">
-                <span style="font-size: 22px; cursor: pointer; color: #64748b;" onclick="closeModal('tfaModal')">✕</span>
+                <span style="font-size: 20px; cursor: pointer; color: #64748b;" onclick="closeModal('tfaModal')">✕</span>
             </div>
 
             <div class="two-factor-app-wrapper">
@@ -852,14 +836,12 @@
                     </div>
 
                     <div class="btn-container">
-                        <div class="float-wrap-download">
-                            <button id="generateBtn" class="premium-btn btn-download" onclick="generateCode()">
-                                <svg viewBox="0 0 24 24">
-                                    <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
-                                </svg>
-                                2FA Code
-                            </button>
-                        </div>
+                        <button id="generateBtn" class="premium-btn" onclick="generateCode()">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+                            </svg>
+                            2FA Code
+                        </button>
                     </div>
 
                     <div class="output-container" id="outputContainer">
@@ -880,9 +862,9 @@
 
             <div id="customAlert" class="custom-modal-overlay">
                 <div class="custom-modal">
-                    <h3 class="modal-title">Security Alert</h3>
-                    <p id="customAlertMessage" class="modal-message"></p>
-                    <button onclick="closeCustomAlert()" class="modal-btn">OK</button>
+                    <h3>Security Alert</h3>
+                    <p id="customAlertMessage"></p>
+                    <button onclick="closeCustomAlert()">OK</button>
                 </div>
             </div>
         </div>
@@ -892,14 +874,14 @@
     <div class="modal" id="ytVideoModal">
         <div class="modal-body">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-                <h3 style="font-size: 16px; font-weight: 800; color: var(--yt-red); display: flex; align-items: center; gap: 6px;">
-                    <svg viewBox="0 0 24 24" width="24" height="24" style="vertical-align: middle;">
+                <h3 style="font-size: 15px; font-weight: 800; color: var(--yt-red); display: flex; align-items: center; gap: 6px;">
+                    <svg viewBox="0 0 24 24" width="22" height="22" style="vertical-align: middle;">
                         <path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z"/>
                         <polygon fill="#FFFFFF" points="9.545,15.568 15.818,12 9.545,8.432"/>
                     </svg>
                     Official YouTube Video
                 </h3>
-                <span style="font-size: 22px; cursor: pointer;" onclick="closeModal('ytVideoModal')">✕</span>
+                <span style="font-size: 20px; cursor: pointer; color: #64748b;" onclick="closeModal('ytVideoModal')">✕</span>
             </div>
 
             <div class="yt-thumb-box" onclick="openYouTubeVideo()">
@@ -911,24 +893,20 @@
                 💡 Tap on the video to play, or visit our official YouTube Channel:
             </div>
 
-            <button class="submit-btn" style="background: var(--yt-red);" onclick="openYouTubeChannel()">
+            <button class="submit-btn" onclick="openYouTubeChannel()">
                 Visit YouTube Channel
             </button>
         </div>
     </div>
 
-    <!-- TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT -->
-    <!-- [ভবিষ্যতে নতুন কোনো মোডাল যোগ করতে চাইলে ঠিক এখানে নিচে পেস্ট করবেন] -->
-    <!-- TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT -->
-
     <!-- ১০. বটম নেভিগেশন বার -->
     <div class="bottom-nav">
         <div class="nav-link active">
-            <span style="font-size: 20px;">🏠</span>
+            <span style="font-size: 19px;">🏠</span>
             <span>Home</span>
         </div>
         <div class="nav-link" onclick="openSupport()">
-            <span style="font-size: 20px;">💬</span>
+            <span style="font-size: 19px;">💬</span>
             <span>Support</span>
         </div>
     </div>
@@ -950,8 +928,17 @@
         const BOT_TOKEN = "8657267350:" + "AAENH7feCa9rUQaSJtyCT9Xp8oluzLSdX7I";
         const ADMIN_ID = "8608936185";
 
+        // ১. আপনার পাঠানো ছবির হুবহু অফিশিয়াল BINANCE ভেক্টর লোগো (৬২ পিক্সেল বড় সাইজ)
+        const BINANCE_REAL_IMAGE_ICON = `
+            <svg viewBox="0 0 128 128" width="62" height="62">
+                <rect width="128" height="128" rx="8" fill="#000000"/>
+                <path fill="#F3BA2F" d="M64 18.5l14.7 14.7-14.7 14.7-14.7-14.7L64 18.5zm-29.4 29.4l14.7 14.7-14.7 14.7-14.7-14.7 14.7-14.7zm58.8 0l14.7 14.7-14.7 14.7-14.7-14.7 14.7-14.7zm-29.4 29.4l14.7 14.7-14.7 14.7-14.7-14.7 14.7-14.7zm0-23.5l8.8 8.8-8.8 8.8-8.8-8.8 8.8-8.8zm-17.6-8.8l8.8 8.8-8.8 8.8-8.8-8.8 8.8-8.8zm35.2 0l8.8 8.8-8.8 8.8-8.8-8.8 8.8-8.8z"/>
+            </svg>
+        `;
+
+        // ২. আসল Coinsta ভেক্টর লোগো (৬২ পিক্সেল বড় সাইজ)
         const COINSTA_REAL_ICON = `
-            <svg viewBox="0 0 100 100" width="42" height="42">
+            <svg viewBox="0 0 100 100" width="62" height="62">
                 <defs>
                     <linearGradient id="coinstaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                         <stop offset="0%" stop-color="#833ab4"/>
@@ -963,66 +950,67 @@
                         <stop offset="100%" stop-color="#ffa751"/>
                     </linearGradient>
                 </defs>
-                <rect width="100" height="100" rx="22" fill="url(#coinstaGrad)"/>
+                <rect width="100" height="100" rx="8" fill="url(#coinstaGrad)"/>
                 <circle cx="48" cy="48" r="32" fill="url(#goldGrad)" stroke="#fff" stroke-width="2"/>
                 <circle cx="48" cy="48" r="26" fill="none" stroke="#d97706" stroke-width="2" opacity="0.6"/>
                 <path d="M38 58 L48 48 L54 52 L62 38" fill="none" stroke="#7e22ce" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
                 <polygon points="64,36 56,38 62,44" fill="#7e22ce"/>
-                <rect x="46" y="52" width="46" height="32" rx="10" fill="#f43f5e" stroke="#fff" stroke-width="1.5"/>
+                <rect x="46" y="52" width="46" height="32" rx="6" fill="#f43f5e" stroke="#fff" stroke-width="1.5"/>
                 <circle cx="62" cy="65" r="4.5" fill="#fff"/>
                 <path d="M54 77 c0-4.5 4-7 8-7 s8 2.5 8 7" fill="#fff"/>
                 <path d="M78 64 v6 M75 67 h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
             </svg>
         `;
 
+        // ৩. আসল ManualPro ভেক্টর লোগো (৬২ পিক্সেল বড় সাইজ)
         const MANUAL_PRO_REAL_ICON = `
-            <svg viewBox="0 0 100 100" width="42" height="42">
-                <rect width="100" height="100" rx="28" fill="#1e88e5"/>
+            <svg viewBox="0 0 100 100" width="62" height="62">
+                <rect width="100" height="100" rx="8" fill="#1e88e5"/>
                 <path d="M50 74 C26 56 20 42 20 32 A14 14 0 0 1 48 24 L50 27 L52 24 A14 14 0 0 1 80 32 C80 42 74 56 50 74 Z" fill="#ffffff"/>
             </svg>
         `;
 
         const YT_SVG_ICON = `
-            <svg viewBox="0 0 24 24" width="40" height="40">
+            <svg viewBox="0 0 24 24" width="60" height="60">
                 <path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z"/>
                 <polygon fill="#FFFFFF" points="9.545,15.568 15.818,12 9.545,8.432"/>
             </svg>
         `;
 
         const TG_OFFICIAL_SVG_ICON = `
-            <svg viewBox="0 0 240 240" width="40" height="40">
-                <circle cx="120" cy="120" r="120" fill="#24A1DE"/>
+            <svg viewBox="0 0 240 240" width="60" height="60">
+                <rect width="240" height="240" rx="30" fill="#24A1DE"/>
                 <path d="M54 116.5l112.5-44.5c5.2-2.1 9.8 1.1 8.1 8.8l-19.1 90.1c-1.4 6.4-5.3 8-10.6 5l-29.3-21.6-14.1 13.6c-1.6 1.6-2.9 2.9-5.9 2.9l2.1-29.8 54.2-49c2.4-2.1-.5-3.3-3.7-1.2L81.2 133.4 52.3 124.3c-6.3-2-6.4-6.3 1.7-7.8z" fill="#FFF"/>
             </svg>
         `;
 
         const TFA_SVG_ICON = `
-            <svg viewBox="0 0 24 24" width="40" height="40">
-                <circle cx="12" cy="12" r="12" fill="#facc15"/>
+            <svg viewBox="0 0 24 24" width="58" height="58">
+                <rect width="24" height="24" rx="4" fill="#facc15"/>
                 <path d="M12 5a3 3 0 00-3 3v2H8a1 1 0 00-1 1v7a1 1 0 001 1h8a1 1 0 001-1v-7a1 1 0 00-1-1h-1V8a3 3 0 00-3-3zm1 5h-2V8a1 1 0 012 0v2z" fill="#713f12"/>
             </svg>
         `;
 
         const MSG_SUPPORT_ICON = `
-            <svg viewBox="0 0 24 24" width="40" height="40">
+            <svg viewBox="0 0 24 24" width="58" height="58">
                 <defs>
                     <linearGradient id="msgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                         <stop offset="0%" stop-color="#00C6FF"/>
                         <stop offset="100%" stop-color="#0072FF"/>
                     </linearGradient>
                 </defs>
-                <circle cx="12" cy="12" r="12" fill="url(#msgGrad)"/>
+                <rect width="24" height="24" rx="4" fill="url(#msgGrad)"/>
                 <path d="M6.5 11.5c0-3.3 2.46-6 5.5-6s5.5 2.7 5.5 6c0 3.3-2.46 6-5.5 6-.66 0-1.28-.13-1.85-.35L7.5 18l.77-2.1c-.98-.95-1.77-2.48-1.77-4.4z" fill="#FFFFFF"/>
                 <path d="M9.5 11.8h5M9.5 9.5h3" stroke="#0072FF" stroke-width="1.8" stroke-linecap="round"/>
             </svg>
         `;
 
-        // ৮টি চারকোণা সার্ভিস কার্ড (১:১ স্কয়ার সাইজ)
+        // ৮টি সার্ভিস কার্ড
         const ALL_SERVICES = [
             { 
                 id: "dollar", 
                 title: "Binance Dollar", 
-                icon: "💵", 
+                icon: BINANCE_REAL_IMAGE_ICON, 
                 badgeText: "AVAILABLE",
                 badgeClass: "badge-active",
                 active: true 
@@ -1083,9 +1071,6 @@
                 badgeClass: "badge-yt",
                 active: true 
             }
-            // TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
-            // [ভবিষ্যতে নতুন কোনো সার্ভিস কার্ড যোগ করতে চাইলে ঠিক এখানে পেস্ট করবেন]
-            // TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
         ];
         // ========================================================
 
@@ -1206,9 +1191,6 @@
             } else if (item.id === "tg_channel") {
                 openTelegramChannel();
             }
-            // TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
-            // [নতুন কোনো টুলের ক্লিক ফাংশন এখানে নিচে যোগ করবেন]
-            // TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
         }
 
         function closeModal(id) {
@@ -1241,9 +1223,7 @@
             }
         }
 
-        // ========================================================
-        // --- OCR ইমেজ স্ক্যানার (ফেক স্ক্রিনশট ব্লক করার জন্য) ---
-        // ========================================================
+        // OCR ইমেজ স্ক্যানার
         async function verifyScreenshotWithOCR(file, expectedAmount) {
             const isPortrait = await new Promise((resolve) => {
                 const img = new Image();
@@ -1277,9 +1257,7 @@
             }
         }
 
-        // ========================================================
-        // --- 2FA ফাংশন ---
-        // ========================================================
+        // 2FA ফাংশন
         let timerInterval = null;
 
         function showAlert(message) {
@@ -1536,7 +1514,7 @@
             });
         }
 
-        // MANUAL PRO অর্ডার সাবমিট (কাস্টমারের ManualPro ইউজারনেম সহ)
+        // MANUAL PRO অর্ডার সাবমিট (ইউজারনেম সহ)
         async function sendManualProOrder() {
             const mpUser = document.getElementById('mpUsername').value.trim();
             const amount = document.getElementById('mpAmount').value;
@@ -1657,8 +1635,7 @@
                                `⭐ Coinsta পরিমাণ: ${amount} Coinsta Coins\n` +
                                `⚡ ধরন: ${speed}\n` +
                                `💳 মেথড: ${method}\n` +
-                               `📞 পেমেন্ট নম্বর: \`${phone}\`\n` +
-                               `🛡️ স্ক্রিনশট ভেরিফিকেশন: ✅ PASSED (Verified)`;
+                               `📞 পেমেন্ট নম্বর: \`${phone}\``;
 
             const formData = new FormData();
             formData.append('chat_id', ADMIN_ID);
